@@ -1,0 +1,9 @@
+# 计划中的 M0 工程名称；当前尚未创建，不能当作已验证的 targets。
+project = "BugNote.xcodeproj"
+scheme = "BugNote"
+unit_test_target = "BugNoteTests"
+ui_test_target = "BugNoteUITests"
+minimum_ios = "27.0"
+# 从实际 xcodebuild -showdestinations 复制精确值到 ios.local.toml。
+simulator_destination = ""
+device_destination = ""

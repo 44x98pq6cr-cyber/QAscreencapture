@@ -1,0 +1,4 @@
+# 复制为 ios.local.toml（已忽略）；使用真实存在的 simulator/device。
+# simulator_destination = "platform=iOS Simulator,id=<实际 UDID>,OS=27.0"
+# 或使用 name=<实际机型>,OS=<精确版本>；不要使用 latest。
+# device_destination = "platform=iOS,id=<xcodebuild 显示的实际 ID>"

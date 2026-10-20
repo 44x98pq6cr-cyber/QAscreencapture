@@ -1,0 +1,34 @@
+# BugNote 项目级 Codex 团队；模型继承当前会话。
+# 校验基线：Codex CLI 0.163.0。没有全局权限、模型、MCP 或 hooks 覆盖。
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 4
+max_depth = 1
+
+[agents.ux_architect]
+description = "UX 架构师：根据既定 scope 整理捕获、恢复与中英文界面流程。"
+config_file = "agents/ux_architect.toml"
+
+[agents.ui_designer]
+description = "UI 设计师：原生 SwiftUI 视觉系统、可访问性与真实截图评审。"
+config_file = "agents/ui_designer.toml"
+
+[agents.ios_engineer]
+description = "iOS 工程师：Swift 6、SwiftUI、App Intents、文件 inbox 和本地数据实现。"
+config_file = "agents/ios_engineer.toml"
+
+[agents.test_engineer]
+description = "测试工程师：Swift Testing / XCUITest 与可靠性、PDF、性能证据规划。"
+config_file = "agents/test_engineer.toml"
+
+[agents.code_reviewer]
+description = "代码审查员：只读检查需求符合性、并发、数据安全、性能与测试质量。"
+config_file = "agents/code_reviewer.toml"
+
+[agents.qa_verifier]
+description = "QA：真实操作与边界验证，区分模拟器、真机和未执行证据。"
+config_file = "agents/qa_verifier.toml"
+
+[agents.spec_critic]
+description = "需求与方案审查：R1 需求、R2 技术计划、R3 发布证据。"
+config_file = "agents/spec_critic.toml"
