@@ -1,31 +1,25 @@
-# QAClipbook · Codex iOS Team
+# SnapNarrate · Project First
 
-原生 Swift 6 / SwiftUI / iOS 27+ 的截图与语音 Bug 报告工具，原名 BugNote。
+原生 iOS 27+ 截图、语音备注与录屏工具的设计/UX 工作区，原名 QAClipbook / BugNote。**当前交付为独立 SwiftUI 设计 demo 与可点击内存原型，尚非可正式使用的录制产品。**
 
-本次仓库交付：Codex 团队、**QAClipbook UI v3 / UX1** 独立设计工程，以及正式开发前的 UX 审批／测试资料。视觉方向为白、近黑、亮黄及原创简笔画。新版按反馈改成单一当前测试＋历史，首页直接结束、结束保留整轮历史，分享取消或失败不结束；待用户复测批准。
+用户已选 V1 Project First：首页显示唯一当前项目及历史项目；四个入口 Projects / Captures / Reports / Settings；中央黄色＋弹出 Screen recording / Screenshot + voice note。Captures、Reports 默认 All projects 并可筛选，产品界面仅英文。
 
-根目录 M0 App 的实现与测试存在于本机未提交工作区，**未混入本次 UI／UX 上传**。不能从此 PR 重现该本地 M0 测试；真机 gate 仍 NOT RUN，M1–M5 未开始。独立 UI demo 与 UX 原型使用样例数据，不代表完整功能已实现。
+## 查看
 
-## 从这里开始
+- [打开本机交互原型](http://127.0.0.1:8766/docs/ux/snapnarrate.html)：四页、气泡选择、项目筛选、结束/分享保护及两步可跳过引导。Settings 可 Replay quick tour；页面外 review tools 查看本地计时/点击数。
+- [原生设计工程与预览](DesignPreview/README.md)：四页及浅深、窄屏、气泡/引导图；macOS 离屏图不是 iPhone 截图。
+- [UX 审批入口](docs/ux/approval.md)、[一页任务单](docs/ux/signoff.md)、[本轮执行](docs/qa/UX2-execution.md)、[独立审查](docs/reviews/UX2-review.md)。首页方向已选，新完整流程待用户本人走查批准。
+- [当前进度](docs/PROGRESS.md)、[团队](docs/TEAM.md)、[里程碑](docs/PLAN.md)。原始 scope 保留，后续明确用户决定优先。
 
-1. [设计与审批备注](docs/design/QAClipbook-approval.md)：视觉已认可，正式 UX 待批；[当前进度](docs/PROGRESS.md)。
-2. [UI v3](DesignPreview/README.md)：六屏浅深预览、结束三选和历史和独立 Xcode 工程；打开 `DesignPreview/BugNoteUIDemo.xcodeproj`，scheme `BugNoteUIDemo`。
-3. [UX 审批入口](docs/ux/approval.md)：完整旅程、可点击流程原型、测试矩阵、独立审查与用户审批单。
-4. [团队与职责](docs/TEAM.md)：根 `AGENTS.md` 是团队入口；[PLAN](docs/PLAN.md) 定义里程碑和准入条件。
-
-## 团队资产与验证
-
-- 7 个角色：需求审查、UX、UI、iOS、测试、代码审查、QA，按需委派。
-- 6 个核心 skills：spec、feature、grilling、apple-capabilities、release-gate、testflight。
-- 2 个视觉 skills：frontend-design、swiftui-pro；固定来源和许可见 [brief](docs/design/QAClipbook-brief.md)。
-- [原始 scope](docs/SCOPE.md)、[PRD 索引](docs/PRD.md)、[M0 真机检查表](docs/qa/M0-device-checklist.md)。
+## 重现与限制
 
 ```sh
+python3 -m http.server 8766 --bind 127.0.0.1
+node scripts/check-snapnarrate.mjs
 python3 scripts/validate-team.py
 python3 -m unittest discover -s scripts/tests -v
-node scripts/check-ux-prototype.mjs
 ```
 
-Python 需要 3.11+。团队／模型检查不证明 iOS 成功。UI 静态编译与 macOS 离屏检查见 [v3 报告](docs/qa/QAClipbook-v3-report.md)；离屏图片不是 iOS 截图。真机、VoiceOver、Dynamic Type、中文运行时等未运行项仍明确保留。
+仅在本机提供静态资料。原型刷新会清空样例；只把引导完成标记和本地计时保存在浏览器，不发送数据。测试结果按模型、浏览器、静态编译、原生运行和真人任务分别记账。真实录屏/听写/权限、持久化、PDF、系统分享、辅助功能及 M0 一次＋10次真机 gate 均 **NOT RUN**。
 
-本次使用 review 分支与 PR，不自动合并、发布或上传 TestFlight。
+根目录 M0 App 源码与 SETUP.md 的本机改动继续未提交，不混入 UI/UX PR。内部 Bundle/App Group/Intent 名称为兼容保留，不因品牌更名迁移数据。旧 UI v2/v3、UX0/UX1 是历史快照，不能冒充当前验证。使用原 [PR #1](https://github.com/44x98pq6cr-cyber/QAscreencapture/pull/1)，不自动合并或发布。

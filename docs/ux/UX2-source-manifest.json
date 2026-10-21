@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-22",
+  "baseline": "SnapNarrate UX2 / four tabs / capture choices / measured two-step guide",
+  "git_parent": "a3bf5e0a71bf96e156c7ea8a2e3a788c6c7cb56a",
+  "note": "SHA-256 identifies this final design snapshot. The containing Git commit and PR identify delivery. Excludes this manifest itself and caches/signing/user media. Historic UX1 sources are frozen at a3bf5e0; shared document edits do not inherit its results.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "393a6942848ffba332660dcce84556ae97ebc82af0fb85180732a455e9aeb1a2",
+      "bytes": 8251
+    },
+    {
+      "path": "README.md",
+      "sha256": "83bf212ac1b92e223197e7b2b3b3e606324c1ac5bd6efbab5d7b004009167e77",
+      "bytes": 2235
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "30069d7b03618780a95c8821200afd25e8aa3d67d42620473a2787b679290b8a",
+      "bytes": 7085
+    },
+    {
+      "path": "docs/DESIGN.md",
+      "sha256": "00fbeab19e022e7229d0535c4d5adb5cbd47080a5bd9c729f0bdba797a43259a",
+      "bytes": 2369
+    },
+    {
+      "path": "docs/PLAN.md",
+      "sha256": "9d5afecef1662533849a0f2a641343887a4687bb25f5c21a7f7a673d563f2c38",
+      "bytes": 3807
+    },
+    {
+      "path": "docs/PRD.md",
+      "sha256": "4d29919e1bd3427e2fdd5dacda535b9d5d56ca42adcfef57121aa96a7aaea8e0",
+      "bytes": 3837
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "sha256": "5b1a0d780926feabb1807e6ce89763f4de848a12d01daa58fbbd63052374691c",
+      "bytes": 5736
+    },
+    {
+      "path": "docs/UX.md",
+      "sha256": "4981476263d3b54aa83ae85b9e0d7e3caccf852f0599b5e73c2813ba4a0f5e43",
+      "bytes": 11320
+    },
+    {
+      "path": "docs/qa/SnapNarrate-platform-note.md",
+      "sha256": "f7eaf8359b5a3d9dc4a84e7d6fe17291b980106875c942349cefba192924a9dc",
+      "bytes": 2160
+    },
+    {
+      "path": "docs/qa/SnapNarrate-v1-source-manifest.json",
+      "sha256": "613dd6274d4aa7c053865a5f64380502209383e5ddd2f6fb4fb7e0d1eca6907c",
+      "bytes": 13972
+    },
+    {
+      "path": "docs/qa/UX2-execution.md",
+      "sha256": "2f5310b6e68561eb548dc0d35c67f4b3d5b7f485d06752a715b039bb1159aac8",
+      "bytes": 6260
+    },
+    {
+      "path": "docs/qa/UX2-test-plan.md",
+      "sha256": "26dc6d80492c56c48df97c90a7ffdb3fdc0b736ebd72f3ad4143bd400a6aff3a",
+      "bytes": 4063
+    },
+    {
+      "path": "docs/qa/UX2-user-tasks.md",
+      "sha256": "653a47b1325c8203ac5c33f4e24ab61d7f617230d350d97ce114b8a8b531395e",
+      "bytes": 2047
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/01-projects.png",
+      "sha256": "a6d90db67219e8d397cf3e5ae16273c8892624bb0771756fae418d65954318f7",
+      "bytes": 44896
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/02-capture-bubbles.png",
+      "sha256": "3a1bd902d5fdbc65e1bf04451f5c7cf629c959f22c0bcb140f71e7853aafcb71",
+      "bytes": 34305
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/03-captures-all.png",
+      "sha256": "ff2b4bfb05914b807f6632131a57e58aed17a0ac8b7ad672e9b7781f329aa5f8",
+      "bytes": 57019
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/04-filter-capture-target.png",
+      "sha256": "f7d612e30fe99587d4c65ecba70b239108c94842a80088467698b406ee97e89a",
+      "bytes": 33978
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/05-cancel-share-keeps-project.png",
+      "sha256": "2f935528ed8dbbf4fed7b6412ebe4861f23ce62cbd0db8fc2c5bffac0a82773a",
+      "bytes": 57471
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/06-finished-inline-history.png",
+      "sha256": "f6c5bcb87ce54dac5e45d0dca0c2d103c3a5ac175a9f399d31ce3d2656140f76",
+      "bytes": 49583
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/07-tour-step1.png",
+      "sha256": "1e9adf62ebbc61e5a13d12df509f9c6cde5ed4fd97d2c37df0be992d919eeb33",
+      "bytes": 52612
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/08-tour-step2.png",
+      "sha256": "e500e1d5a839e78b2cd00add57209578b87816237c816ae5db0a1f7f38f3688b",
+      "bytes": 53852
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/09-tour-measurements.png",
+      "sha256": "3e1d9ce4cf71762c2c4564fac2f2f876951cebda2fb298ac16a489aeec630ea2",
+      "bytes": 53287
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/10-active-recording-guard.png",
+      "sha256": "40589e0c9344f6bb6979271c30e6b058ffd463621d9d20f068e4fda0f43a1947",
+      "bytes": 31979
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/11-outdated-report.png",
+      "sha256": "0a04c38169cd7d822961f925eab343989f8732840fb3b4c55761e22c727ad754",
+      "bytes": 64658
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/12-reports-all.png",
+      "sha256": "c211a2c6f39a077415444b468f3a49c94f5fb868b8c898a51175e710da8f7847",
+      "bytes": 45082
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/13-projects-320.png",
+      "sha256": "6f4041d4b43f4f24779260a04d517dd8f0cbc1ae61e13c6f09f71ebc78b42500",
+      "bytes": 25051
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/14-chooser-320.png",
+      "sha256": "d7ea4a248183bd6f73e8f906b577e75da1b55052046e1ee4599efd38234db5e1",
+      "bytes": 18862
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/model-checks.txt",
+      "sha256": "0c5c6c6f4ab88cb2b8d77873284199123f2a8014a9c4075198478c8cb51ac8fb",
+      "bytes": 3379
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/team-tool-tests.txt",
+      "sha256": "0b62bfa123862e097a8a3fd5b2f8251ca8825d36180ec6e577ddbf396aaa31ec",
+      "bytes": 1885
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/team-validation.txt",
+      "sha256": "7be244177e25e1f8ef2e2c0c6cd72ba58142cf98264962b9d99722430d0a66a1",
+      "bytes": 78
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/tour-completed-metrics.json",
+      "sha256": "b18e5a6ebf6bca28bcafcd18962fa167033da366add9b37dcd7c0f5f588ced00",
+      "bytes": 155
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/tour-skipped-metrics-initial-bubbling-bug.json",
+      "sha256": "a2c77334e675274c6c589606ee4d9f53a559a7d54a8bb2b61ad0cb203e1131bc",
+      "bytes": 152
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/tour-skipped-metrics.json",
+      "sha256": "440d8a37ffc30fb353517083e7006724976ed3455c2bdeac2f04b359d70c0b5c",
+      "bytes": 152
+    },
+    {
+      "path": "docs/qa/runs/UX2-20261022/ui-build-summary.txt",
+      "sha256": "274253c8bb6a109a14d04f68fd9cf6aaf3e22fed6d1a47b6be0ce8ef9c2250b4",
+      "bytes": 1407
+    },
+    {
+      "path": "docs/reviews/UX2-review.md",
+      "sha256": "9da2c6a1c743e8b9be0991e8c7701b7852df2f16fb94e1998675e0fbab4739ff",
+      "bytes": 9471
+    },
+    {
+      "path": "docs/ux/approval.md",
+      "sha256": "5211773872a0d0aa0845a68e746840b5e10e59f4f483370033d64361e1804d19",
+      "bytes": 3109
+    },
+    {
+      "path": "docs/ux/decisions.md",
+      "sha256": "7bbab6f03fd5f1dabbccdf075cd7f8269d36696f3c350a0be47f2bb9ee692400",
+      "bytes": 4073
+    },
+    {
+      "path": "docs/ux/flows.md",
+      "sha256": "b5a3baa6518989cb45c7267105372082f76f4c26e960ab2e3d63d01ff90d9937",
+      "bytes": 8237
+    },
+    {
+      "path": "docs/ux/revision-03.md",
+      "sha256": "1c202969ee3c7cf9a7319bfbb25d2e7565b5cd7e33e79bdd6a48033ae8aae9b0",
+      "bytes": 3318
+    },
+    {
+      "path": "docs/ux/signoff.md",
+      "sha256": "96222a99b7fa814c86fe6e11b47b74fce9e242206d95b62bdc28d6f4a0017514",
+      "bytes": 3038
+    },
+    {
+      "path": "docs/ux/snapnarrate-model.mjs",
+      "sha256": "ac32e359e87ecfaf126a212de39c581a8db3fcfdc85e191dca104ee4d28154fd",
+      "bytes": 13732
+    },
+    {
+      "path": "docs/ux/snapnarrate.html",
+      "sha256": "74b653517052487489d42cf02a73300a1dcae57b9bb684ce5407260503c8b73a",
+      "bytes": 39462
+    },
+    {
+      "path": "scripts/check-snapnarrate.mjs",
+      "sha256": "b081491a3b5ffea3f332550b92ab05c47e60975d098cbd2e908e6d260aeba031",
+      "bytes": 15050
+    }
+  ]
+}

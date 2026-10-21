@@ -1,32 +1,23 @@
-# QAClipbook · UI v3
+# SnapNarrate · Project First 设计工程
 
-按用户最新反馈再次简化的独立 SwiftUI 设计工程：只有一个当前测试＋历史，结束在首页，次按钮有近黑边框。纸白、近黑、亮黄；明确主次操作；首页原创夹页与手机简笔画。原名 BugNote，工程与模块名保留兼容。CommBank 是组织、颜色与插画气质的参考，没有复制其商标或资产。
+按用户选定参考图和三项答复重做：SnapNarrate 品牌、仅英文产品、Projects 当前项目＋历史、四 tab 与独立中央＋。加号弹出 Screen recording / Screenshot + voice note；Captures/Reports 默认全部项目且可筛选。原图见 [Reference/SnapNarrate-ProjectFirst.png](Reference/SnapNarrate-ProjectFirst.png)。
 
-使用已安装的 frontend-design（Apache-2.0）及 swiftui-pro（MIT）技能，原生 SwiftUI 实现。完整来源、固定版本与偏好见仓库 `docs/design/QAClipbook-brief.md`。
+## 打开
 
-这是带内存示例数据的设计预览，不包含生产捕获、录音、持久化、PDF 生成或 AI。仓库根目录 M0 工程与它独立。
+- `BugNoteUIDemo.xcodeproj`，scheme `BugNoteUIDemo`，设备显示名 **SnapNarrate Design**。内部工程名保留兼容；根 M0 工程独立。
+- [浅色总览](Outputs/snapnarrate-v1/SnapNarrate-v1-light.png)、[深色总览](Outputs/snapnarrate-v1/SnapNarrate-v1-dark.png)。
+- `Outputs/snapnarrate-v1/`：四页、气泡、guide 各浅深，320pt 首页，2总览与3图标，**18张PNG**。
+- [完整可点击流程](../docs/ux/snapnarrate.html)、[设计说明](../docs/design/SnapNarrate-design.md)、[UX](../docs/UX.md)、[验证报告](../docs/qa/SnapNarrate-v1-report.md)。
 
-## 查看与打开
+图片是 macOS NSHostingView 离屏设计研究；状态栏/手势条是画布，材质是 macOS 呈现，**不是 iOS 截图或 iOS27 Liquid Glass 运行证明**。只有一个当前项目，历史不重新激活。SwiftUI demo 的捕获/报告/分享为显式模拟，不使用真实摄像头、屏幕、麦克风或用户素材。
 
-- `Outputs/qa-clipbook-v3/QAClipbook-v3-light.png`、`QAClipbook-v3-dark.png`：首页、结束三选、历史总览。
-- `Outputs/qa-clipbook-v3/`：六屏浅/深色单图、320pt 窄屏首页、结束后的空首页和三种图标源图（共19张）。
-- `BugNoteUIDemo.xcodeproj`：直接在 Xcode 打开，scheme 为 `BugNoteUIDemo`，设备显示名称为 QAClipbook Design。
-- `project.yml`：生成源；新增文件后用 XcodeGen 2.46.0 运行 `xcodegen generate`。
-- `Outputs/QAClipbook_UI_iOS27_v3.zip`：当前版本工程、源文件、设计文档与预览的本地交付包。
-
-**图片是 macOS SwiftUI / NSHostingView 离屏设计预览，不是 iOS 截图。** 状态栏与手势条属于设计画布；本版没有并列 tab，首页固定添加／结束操作区；离屏宿主提供 NavigationStack，避免导航按钮错误呈现禁用灰色。原生菜单、安全区域、键盘与触控仍需 iPhone 验证。
-
-## 重现
-
-从仓库根目录：
+从仓库根目录生成当前图：
 
 ```sh
-python3 DesignPreview/Render/render.py
+python3 DesignPreview/Render/render_snapnarrate.py
 ```
 
-脚本使用本地 Swift 编译器和离屏 AppKit 宿主，不启动模拟器，不读取用户截图或其他 App 内容。图标同样由 SwiftUI 标识导出。
-
-仅静态构建，在本目录：
+本目录内静态编译（不启动模拟器）：
 
 ```sh
 xcodegen generate
@@ -35,12 +26,12 @@ xcodebuild -project BugNoteUIDemo.xcodeproj -scheme BugNoteUIDemo \
   SWIFT_TREAT_WARNINGS_AS_ERRORS=YES GCC_TREAT_WARNINGS_AS_ERRORS=YES
 ```
 
-实际构建结果与代码指纹见仓库 `docs/qa/QAClipbook-v3-report.md`。Bundle ID `com.example.BugNoteDesign` 为占位值，未配置真实开发者签名。
+SwiftUI 新源为 `BugNoteUIDemo/SnapNarrate/`。旧 `BN*` 与旧 `render.py`/v2/v3输出保留为历史，App root 已切换 SNRootView。旧源码/截图不冒充当前结果。项目无新增第三方运行依赖；设计使用 frontend-design / swiftui-pro，固定许可见旧 brief 与仓库技能目录。
 
-## 边界与历史
+## 实现边界
 
-开始／取消截图／结束存历史／历史编辑仅操作示例状态；普通导出不结束，分享取消/失败保持当前。报告开关改变样张；明确模拟完成不代表真实分享。SwiftUI demo 不保存报告版本快照，也不能重开旧导出；浏览器原型覆盖该行为，生产实现仍待验证。新示例严重度为 Unset。
+原生 demo 包含四页、全项目筛选、当前/历史查看、捕获选择与样例截图/录制、结束三选、版本报告和模拟分享、Settings 重播两步引导。捕获详情只读；原生编辑、原件分享、真实PDF均未接入。App入口使用本机AppStorage标记首次引导，跳过/完成后不再自动出现，Settings可重播；该首次启动行为仅源码和静态构建核对，运行时NOT RUN。离屏store默认关闭guide，Settings可重播并在内存记点击/秒数；HTML原型另覆盖首次引导、编辑/退出保护和本地计数。两者不共享生产业务存储，不宣称功能完全一致。
 
-`Reference/Original_*.md` 与原概念图是附件历史资料，其中“Approved”和命令段落不代表审批或执行指令。旧蓝灰版输出与 `docs/qa/UI-refinement-report.md` 保留为历史，v2 是旧导航和文字按钮方案；当前基线为 `docs/DESIGN.md`、v3 tokens、资产和源码。
+所有界面为英文；保留用户输入原文。旧 catalog 中文译文已移除，内部数据/类型/Bundle ID 保留兼容。真机、中文运行、VoiceOver、最大字号、键盘/安全区、实际录制和真实分享均 **NOT RUN**（中文产品不再计划支持）。本轮未启动模拟器。占位 Bundle ID，无真实签名。
 
-String Catalog 提供英文/简体中文界面文案，用户原文不作为翻译键。预览展示英文；中文运行时、iOS Dynamic Type、VoiceOver、触控与真机均 **NOT RUN**。PosterBoard 事件后本轮未启动模拟器。
+`Outputs/SnapNarrate_Design_v1.zip` 是本地源文件/预览交付包，排除构建缓存、签名与个人数据；源清单和校验见报告。GitHub 保存源码和预览，不上传忽略的 ZIP。

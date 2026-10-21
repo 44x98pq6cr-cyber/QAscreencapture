@@ -1,83 +1,15 @@
-# QAClipbook 设计基线
+# SnapNarrate · 当前设计基线
 
-用户已于 2026-10-21 认可 UI v2 白／近黑／亮黄视觉并授权上传；随后明确要求再精简导航、仅有一个当前测试、首页直接结束，以及所有可操作按钮具有清楚边界。本文已更新为 UX1 单测试设计，不把此前视觉认可当成新流程已批准。正式 UX 与真机能力仍待审查/审批，见 [审批备注](design/QAClipbook-approval.md)。
+2026-10-22。以用户选定的 **V1 Project First** 为准，具体来源和三项确认见 [UX2修订](ux/revision-03.md)，参考图 [SnapNarrate-ProjectFirst.png](../DesignPreview/Reference/SnapNarrate-ProjectFirst.png)。旧 QAClipbook v3 的无tab导航不再是当前基线；完整新UX待本人走查。
 
-2026-10-21，Australia/Melbourne。用户明确将公开名称改为 **QAClipbook**，允许整套视觉重做，选择清晰利落的现代工具、白底／近黑／亮黄，以及首页的一小幅原创简笔插画。CommBank 是颜色克制、清晰组织和亲和插画的参考，不复制其商标、界面或插画。用户此前的“AI”是“UI”手误，本轮没有新增 AI 功能。
+视觉保持白、近黑、亮黄和原生系统字阶。Projects大标题与一句短说明；当前项目使用一块轻浅底卡，显示名称/App、记录数、Continue testing与直接Finish；历史用同页列表、名称/日期与方向提示。参考图中的轻浅当前卡为用户所选，不扩展成灰底层叠卡片。
 
-本轮只重做独立 `DesignPreview/`；M0 存储、捕获、数据库、App Group 与真机 gate 不属于视觉实现。界面操作仅改变内存示例。用户新确认的单测试流程已在本 demo 表达；正式产品契约与准入仍以 UX 规格、PRD / PLAN 为准。
+底部浮动栏是 **4个页面tab＋1个独立捕获动作**。黄色加号不是第5个tab，展开两块有文字的气泡，且明确 Saving to 当前项目，避免历史筛选误导捕获归属。关闭/点击空白/Escape不切页不开始捕获；减少动态效果时去掉位移动画。HTML为交互研究，原生demo使用SwiftUI材质，真实iOS27系统呈现仍需设备核验。
 
-## 设计决策
+Captures、Reports首进或重新点tab默认为All projects；记录均标项目、类型、时间。筛选是视图操作，不改变当前项目。Settings只放必要说明与Replay quick tour，无账户/云服务/假AI开关。
 
-六个核心浅色值：
+两步引导就近高亮＋及当前项目卡，随时Skip；不先请求系统权限，不强制倒计时。设计预算8–12秒/2点击是待真人验证目标；实际计数与秒数独立记录在本机预览工具，不能拿自动化速度当用户耐受事实。
 
-| 角色 | 值 | 用途 |
-| --- | --- | --- |
-| 页面纸白 | `#FFFFFF` | 页面与普通内容保持同一底面，避免灰上叠灰 |
-| 墨色 | `#171713` | 标题、正文、次操作、选中导航 |
-| 亮黄 | `#FFD928` | 每屏唯一主操作的实色背景、原创标识与少量插画 |
-| 淡黄 | `#FFF6CC` | 预留有语义的轻强调，不能作为普通卡片默认底色 |
-| 次文字 | `#62625A` | 有用但次要的上下文，不降低正文可读性 |
-| 分隔线 | `#E5E5DD` | 仅用于真实分组、报告纸边界 |
+英文文案清楚区分 **Screen recording / Screenshot + voice note / Stop / Finish**。停止录制不结束项目，结束不删除素材；分享取消/失败/未知结果保持当前，旧报告不能在新增内容后继续结束。原件不可变等约束见 [UX](UX.md)。所有产品UI仅英文，用户内容不翻译。
 
-严重度另有语义红／绿及图标；不能只凭颜色判断状态。`BNAccent` 的深金色是可读辅助色，而不是黄色文字；正文链接、次按钮与开关均使用墨色。所有色值的原生资源、macOS 离屏调色板与 `DesignPreview/Design/tokens.json` 同步。深色采用中性黑、暖白与同一亮黄，不回到灰蓝。
-
-字体使用 SF 系统语义字阶；英文和中文均通过 String Catalog，保留 Dynamic Type。一级页标题使用 largeTitle，活动对象使用 title2，正文与动作使用 body / headline，元信息使用 subheadline / footnote；不靠装饰性全大写、超宽字距、统计大数字塑造“高级感”。
-
-每屏只有一个清楚的主操作：黄底墨字。次操作与辅助导航使用墨色文字、图标和 1.5pt 墨色描边，不能再像普通说明。重要按钮与次操作至少 48pt，主按钮至少 54pt。选项用实墨色选中态和墨色描边未选中态。普通内容和状态不画成相同按钮；问题行以完整可点击行、明确标题和 chevron 表示可进入。内容仍用留白、对齐与字阶分组，无灰色层叠、渐变、阴影或常驻动画。
-
-## UX1 页面结构
-
-设计计划先缩减信息架构，再强化动作层级：保留现有白／墨／黄、SF 语义字阶与小插画，不另加装饰色或卡片；首页就是当前测试及其全部问题，取消必须只退回这一页。左对齐文字，辅助导航与正式操作均有按钮边界。
-
-```text
-QAClipbook
-[ 历史 ]             [ 设置 ]
-当前测试       小插画
-Checkout flow
-已捕获的问题 (3)  [ 导出报告 ]
-[ 问题标题 / 严重度      › ]
-[ 问题标题 / 严重度      › ]
----------------------------
-固定操作区（不随问题滚走）
-[      添加截图（黄）      ]
-[      结束测试（墨框）    ]
-```
-
-- **首页／Current test**：移除四个 tab、Projects、Sessions、暂停／恢复和 New session。只允许一个当前测试；“添加截图”和“结束测试”直接固定在首页底部安全区域，不必进入活动会话，长列表滚动也不会将结束操作滚走。问题列表标题旁保留独立“导出报告”按钮；这个入口不会结束当前测试。全部问题直接列出，不再多走 Captures tab、View all 或 Review。History 与 Settings 是清晰带框的次入口；小插画缩为 90×80pt 画布，不能挤走结束操作。
-- **添加截图**：原生 sheet 明确写设计 demo。保存示例截图后回首页，取消直接回同一首页，当前测试保持不变。没有当前测试时，底部同时提供“开始测试”和“添加截图”：前者明确创建一轮空白当前测试，因此随后取消截图仍能回首页结束；后者无需先创建，只有保存首张成功后才在内存创建新一轮，取消不创建空测试。两条路径分开建模。首次使用与刚结束后的引导按历史是否为空区分。
-- **结束**：原生 sheet 三个明确动作：Export and finish／导出并结束、Finish and save to History／结束并存入历史、Keep testing／继续测试。页面解释“结束清空首页但保留整轮历史”，没有删除按钮。空测试可存历史，不能导出无问题的报告，禁用旁提供原因。
-- **导出**：本 demo 的后续 sheet 明确叫 Export simulation，显式选择模拟成功、失败或取消，不冒充系统分享或真实 PDF。只有模拟成功才按锁定的 revision 归档；若内容在准备导出后变化，拒绝结束并要求返回重生成。失败／取消始终保持当前测试和全部问题，可返回重试或继续。
-- **历史／History**：按已结束整轮查看，问题不移入当前。可进入详情编辑原历史、查看报告示意和体验导出流程；保存历史问题只更新该历史对象，不启动或改变当前测试。不提供切换多个活动测试或“恢复为当前”入口。
-- **详情**：有边界的返回按钮与黄色 Save；标题和观察记录的输入框有墨色描边，不把可编辑内容伪装成静态说明。Details／Original note／Environment 选项和标注按钮也有明显边界。原文保持只读。返回遇到未保存内容，提供 Save and leave／Discard changes／Keep editing；内存 demo 不模拟持久保存成功。
-- **报告**：当前首页和历史均可进入，独立导出不结束测试；保留报告纸页样式和内容开关，按钮清楚写 Try export flow，所有文案明确没有生成或分享真实 PDF。返回首页后可重新进入当前报告预览。此 SwiftUI demo 没有持久保存报告版本，也不支持重开旧版本快照；不能把重新打开动态预览当成版本快照复验，完整版本生命周期须由流程原型和后续实现覆盖。
-- **设置**：作为辅助页进入，清楚返回。保留按需捕获、示例数据、无需账号和本地说明，无 AI、录制或无效假开关。
-
-`BNRootView` 在 iOS 与 macOS 都使用单个 `NavigationStack`。旧 `BNTab` 和空 `BNBottomNavigation`、旧屏幕 wrapper 仅为离屏脚本兼容，不再出现在产品导航。`BNHomeScreen` 保留原 init 供现有 renderer 调用；`BNHistoryScreen()`、`BNFinishTestSheet()` 可独立离屏。可见文案补入英文与简体中文 String Catalog；真实中文运行时仍须后续核验。
-
-设计自评：原方案将“活动会话”“捕获列表”“报告”拆为平级入口，使用户需要先理解组织结构才能结束任务；本轮将“当前正在做什么、下一步做什么、如何结束”放在同一首屏。黄色用于添加截图，墨框用于结束，导航有框且带文字，不再依赖用户猜测文字是否可点击。简笔插画仅做产品亲和提示，不重复空泛标题或状态。
-
-## 原创视觉
-
-`BNBrandMark(width:)` 是黄底墨线夹页标识，使用 SwiftUI 几何与 SF checkmark，不引用上传的甲虫位图。`BNClipbookSketch()` 用截图手机与带勾笔记页表现“截取＋记录”，没有 CommBank 菱形或银行元素。均无新图片依赖。
-
-`BNSampleScreenshot(showAnnotation:)` 是 SwiftUI 绘制的结账页：托特包、商品名、配送、价格和支付按钮，加黄色无响应标注。替代灰色骨架条；外部明确写 Illustrative sample，不冒充用户截图。金额仅用于此示意内容。
-
-主会话已用此原生标识离屏导出并替换 Light / Dark / Tinted 三种 1024px AppIcon，替换原甲虫图标。项目内部 BN / BugNote 类型名不等于公开品牌，避免无关改名影响现有编译入口。
-
-## 实际采用的技能与自评
-
-实际读入仓库已审核安装的 `.agents/skills/frontend-design/SKILL.md`（上游 `anthropics/skills`，固定 `41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f`），应用“依据用途与用户偏好形成字阶、颜色和布局，再看图批评”的方法，没有照搬网页 hero 或 CSS。
-
-实际读入 `.agents/skills/swiftui-pro/SKILL.md`（上游固定 `ce32af1693b9e78a7d22ff48001c97a304d32063`），仅加载 design、accessibility、resizability、localization、views。使用语义字体、48pt 动作、文本与图标标签、String Catalog、系统 NavigationStack 和 sheet；本轮遵循用户任务层级，移除不再需要的 tabs。技能内的 Xcode 27.1 / Swift 6.4 / 设备声明不是机器事实；本轮没有升级或修改 iOS 27.0 部署要求，也没有采用要求 27.1 的 API。
-
-实现后的源码自评：去掉泛化口号、装饰性 eyebrow 与表面层叠；黄色保留给主操作和品牌；用具体问题与结账内容提供信息密度。没有把“现代”简化成整页玻璃或装饰动画。后续必须在最终截图中检查字阶、首屏任务可见性、中文换行与深色的截图边界，不能凭源码代替视觉评审。
-
-参考：[CommBank 官方 App](https://www.commbank.com.au/digital-banking/commbank-app.html)、[设计负责人案例](https://www.jessie-co.com/portfolio-commbank-app)、[Linear 2026 权重与层级改版](https://linear.app/now/behind-the-latest-design-refresh)、[Apple 系统设计讲解](https://developer.apple.com/videos/play/wwdc2025/356/)。参考提供方向，最终组件为原创 SwiftUI。
-
-## 验证边界
-
-本设计子任务未取得构建资源；主会话负责静态编译、NSHosting 离屏预览、图标导出和最终打包，实际命令与结果见 [QAClipbook v2 验证报告](qa/QAClipbook-v2-report.md)。
-
-UI v2 历史验证曾查看浅色／深色总览、详情、问题列表、设置及 320pt 首页图；这些旧证据不覆盖 UX1 变更。本轮设计 agent 已完成源码层级和状态检查，主会话负责新的静态编译、离屏图与交互原型验证；尚无本子任务独立运行的 iOS／辅助功能证据。
-
-本轮模拟器／真机、VoiceOver、辅助字号、中文运行时、Increase Contrast、系统深色交互均 **NOT RUN**。PosterBoard 事件后不启动模拟器。M0 真机 gate 不因这次视觉工作改变。
+实现、图与真实限制见 [DesignPreview](../DesignPreview/README.md)、[原生验证](qa/SnapNarrate-v1-report.md)、[流程执行](qa/UX2-execution.md)。原生详情编辑/原件分享/真实PDF未实现；首次引导AppStorage状态仅静态编译，运行时NOT RUN；HTML另演示编辑与计数。两者的样例数据和材质并不完全相同，不声称互为运行截图或完整实现。真机与无障碍运行时NOT RUN。

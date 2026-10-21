@@ -34,3 +34,9 @@ M1–M4 开发时再从 scope 为各切片细化 AC；完整 P0 验收仍以 sco
 ## UX1：用户明确覆盖的简化范围
 
 后续两轮答复优先于原 Scope 的多会话前台管理：仅一个当前测试，历史用于已结束记录；首页可直接结束；结束并存历史只清首页，不永久删除；导出失败／取消仍保持当前。移除Projects/Sessions并列导航和目标切换的主要体验；保留原件安全及历史编辑/导出。新AC以 [当前UX](UX.md) 的 AC-UX1 为准，旧AC-UX只作UX0历史记录。具体授权见 [反馈记录](ux/revision-02.md)。
+
+## UX2 / SnapNarrate 用户新基线（2026-10-22）
+
+用户明确选择 V1 Project First（参考图 DesignPreview/Reference/SnapNarrate-ProjectFirst.png），更名 SnapNarrate，仅英文产品。唯一当前项目＋历史列表，4 tabs Projects/Captures/Reports/Settings；中央＋为独立捕获动作，气泡选择 Screen recording / Screenshot + voice note；Captures/Reports 默认全部项目并筛选。无额外会话层。原 scope 原文保留，新用户指令覆盖前台组织及双语产品要求。
+
+具体 AC-SN-01…08、录制停止与项目结束的区别、两步可跳过引导与点击/耗时证据见 docs/UX.md、docs/ux/revision-03.md。真正录屏进入单独系统能力/真机验证；本轮不实现录制服务，不以原型证明成功。

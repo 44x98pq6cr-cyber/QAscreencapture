@@ -8,12 +8,6 @@
             "state": "translated",
             "value": "QAClipbook"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "QAClipbook"
-          }
         }
       }
     },
@@ -24,12 +18,6 @@
             "state": "translated",
             "value": "Home"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "首页"
-          }
         }
       }
     },
@@ -39,12 +27,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Issues"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "问题"
           }
         }
       }
@@ -57,12 +39,6 @@
             "state": "translated",
             "value": "Reports"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "报告"
-          }
         }
       }
     },
@@ -74,12 +50,6 @@
             "state": "translated",
             "value": "Settings"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置"
-          }
         }
       }
     },
@@ -89,12 +59,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "DESIGN PREVIEW"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设计预览"
           }
         }
       }
@@ -106,12 +70,6 @@
             "state": "translated",
             "value": "Testing, in focus."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "专注测试，清楚记录。"
-          }
         }
       }
     },
@@ -121,12 +79,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Small details. Better releases."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "捕捉细节，完善每次发布。"
           }
         }
       }
@@ -138,12 +90,6 @@
             "state": "translated",
             "value": "ACTIVE SESSION"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当前测试会话"
-          }
         }
       }
     },
@@ -153,12 +99,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "SESSION PAUSED"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "会话已暂停"
           }
         }
       }
@@ -170,12 +110,6 @@
             "state": "translated",
             "value": "Pause session"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂停会话"
-          }
         }
       }
     },
@@ -185,12 +119,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resume session"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续会话"
           }
         }
       }
@@ -202,12 +130,6 @@
             "state": "translated",
             "value": "Sample"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示例"
-          }
         }
       }
     },
@@ -217,12 +139,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sample duration"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示例时长"
           }
         }
       }
@@ -234,12 +150,6 @@
             "state": "translated",
             "value": "Screenshots"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "截图"
-          }
         }
       }
     },
@@ -250,12 +160,6 @@
             "state": "translated",
             "value": "New testing session"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新建测试会话"
-          }
         }
       }
     },
@@ -265,12 +169,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recent sessions"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最近会话"
           }
         }
       }
@@ -283,12 +181,6 @@
             "state": "translated",
             "value": "View all"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "查看全部"
-          }
         }
       }
     },
@@ -300,12 +192,6 @@
             "state": "translated",
             "value": "Design preview · Sample data"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设计预览 · 示例数据"
-          }
         }
       }
     },
@@ -315,12 +201,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Design preview. All content is sample data."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设计预览，内容均为示例数据。"
           }
         }
       }
@@ -332,12 +212,6 @@
             "state": "translated",
             "value": "SESSION / %@"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "会话 / %@"
-          }
         }
       }
     },
@@ -348,12 +222,6 @@
             "state": "translated",
             "value": "A clear record of what needs attention."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "清楚呈现每个需要关注的问题。"
-          }
         }
       }
     },
@@ -363,12 +231,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "captured issues"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "条已记录问题"
           }
         }
       }
@@ -381,12 +243,6 @@
             "state": "translated",
             "value": "All"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部"
-          }
         }
       }
     },
@@ -397,12 +253,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unset"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未设置"
           }
         }
       }
@@ -415,12 +265,6 @@
             "state": "translated",
             "value": "Low"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "低"
-          }
         }
       }
     },
@@ -431,12 +275,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Medium"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "中"
           }
         }
       }
@@ -449,12 +287,6 @@
             "state": "translated",
             "value": "High"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "高"
-          }
         }
       }
     },
@@ -465,12 +297,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Critical"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "严重"
           }
         }
       }
@@ -483,12 +309,6 @@
             "state": "translated",
             "value": "No matching issues"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有匹配的问题"
-          }
         }
       }
     },
@@ -500,12 +320,6 @@
             "state": "translated",
             "value": "Choose another severity to see more examples."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择其他严重程度以查看示例。"
-          }
         }
       }
     },
@@ -515,12 +329,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sample screenshot + note"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示例截图与描述"
           }
         }
       }
@@ -533,12 +341,6 @@
             "state": "translated",
             "value": "Add example issue"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "添加示例问题"
-          }
         }
       }
     },
@@ -548,12 +350,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完成"
           }
         }
       }
@@ -566,12 +362,6 @@
             "state": "translated",
             "value": "Back"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "返回"
-          }
         }
       }
     },
@@ -583,12 +373,6 @@
             "state": "translated",
             "value": "Details"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "详情"
-          }
         }
       }
     },
@@ -598,12 +382,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transcript"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原始描述"
           }
         }
       }
@@ -616,12 +394,6 @@
             "state": "translated",
             "value": "Environment"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "环境"
-          }
         }
       }
     },
@@ -632,12 +404,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Issue title"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "问题标题"
           }
         }
       }
@@ -650,12 +416,6 @@
             "state": "translated",
             "value": "Observation"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "观察记录"
-          }
         }
       }
     },
@@ -666,12 +426,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Describe the observed behavior"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "描述观察到的现象"
           }
         }
       }
@@ -684,12 +438,6 @@
             "state": "translated",
             "value": "Severity"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "严重程度"
-          }
         }
       }
     },
@@ -699,12 +447,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chosen by the tester"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "由测试者设置"
           }
         }
       }
@@ -717,12 +459,6 @@
             "state": "translated",
             "value": "Original note"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原始笔记"
-          }
         }
       }
     },
@@ -733,12 +469,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No original note."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有原始笔记。"
           }
         }
       }
@@ -751,12 +481,6 @@
             "state": "translated",
             "value": "Sample environment"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示例环境"
-          }
         }
       }
     },
@@ -767,12 +491,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Device"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设备"
           }
         }
       }
@@ -785,12 +503,6 @@
             "state": "translated",
             "value": "System"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "系统"
-          }
         }
       }
     },
@@ -802,12 +514,6 @@
             "state": "translated",
             "value": "App build"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App 构建版本"
-          }
         }
       }
     },
@@ -817,12 +523,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "The original note is kept separately from your edited observation. This is sample text, not a recording."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原始描述与编辑后的观察记录分别保留。此处为示例文本，并非录音。"
           }
         }
       }
@@ -835,12 +535,6 @@
             "state": "translated",
             "value": "Illustrative values; no device telemetry was captured."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅为示例值，未采集设备信息。"
-          }
         }
       }
     },
@@ -850,12 +544,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "SCREENSHOT 01"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "截图 01"
           }
         }
       }
@@ -868,12 +556,6 @@
             "state": "translated",
             "value": "Illustrative sample"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示意样本"
-          }
         }
       }
     },
@@ -883,12 +565,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unedited sample"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原始样本"
           }
         }
       }
@@ -900,12 +576,6 @@
             "state": "translated",
             "value": "Hide sample markup"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隐藏示例标注"
-          }
         }
       }
     },
@@ -916,12 +586,6 @@
             "state": "translated",
             "value": "Show sample markup"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示示例标注"
-          }
         }
       }
     },
@@ -931,12 +595,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sample screen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示例页面"
           }
         }
       }
@@ -949,12 +607,6 @@
             "state": "translated",
             "value": "Save"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存"
-          }
         }
       }
     },
@@ -966,12 +618,6 @@
             "state": "translated",
             "value": "No response"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无响应"
-          }
         }
       }
     },
@@ -981,12 +627,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "FROM CAPTURE TO CLARITY"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从记录，到清晰呈现"
           }
         }
       }
@@ -998,12 +638,6 @@
             "state": "translated",
             "value": "Your observations, thoughtfully presented."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "让每次观察，都清楚呈现。"
-          }
         }
       }
     },
@@ -1013,12 +647,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "PDF report"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PDF 报告"
           }
         }
       }
@@ -1030,12 +658,6 @@
             "state": "translated",
             "value": "Sample layout"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示例版式"
-          }
         }
       }
     },
@@ -1045,12 +667,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Customize preview"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自定义预览"
           }
         }
       }
@@ -1063,12 +679,6 @@
             "state": "translated",
             "value": "Original notes"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原始笔记"
-          }
         }
       }
     },
@@ -1079,12 +689,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Device & environment"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设备与环境"
           }
         }
       }
@@ -1097,12 +701,6 @@
             "state": "translated",
             "value": "Preview export action"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "预览导出操作"
-          }
         }
       }
     },
@@ -1112,12 +710,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Design preview only. No PDF is generated or shared."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅为设计预览，未生成或分享 PDF。"
           }
         }
       }
@@ -1130,12 +722,6 @@
             "state": "translated",
             "value": "Report design preview"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "报告设计预览"
-          }
         }
       }
     },
@@ -1146,12 +732,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "好"
           }
         }
       }
@@ -1164,12 +744,6 @@
             "state": "translated",
             "value": "This screen demonstrates the report layout with in-memory examples. PDF generation and system sharing are not connected."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此页面用内存中的示例展示报告排版，尚未接入 PDF 生成或系统分享。"
-          }
         }
       }
     },
@@ -1179,12 +753,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "SESSION REPORT"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "测试会话报告"
           }
         }
       }
@@ -1196,12 +764,6 @@
             "state": "translated",
             "value": "High / critical"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "高 / 严重"
-          }
         }
       }
     },
@@ -1211,12 +773,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Language"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语言"
           }
         }
       }
@@ -1228,12 +784,6 @@
             "state": "translated",
             "value": "iPhone · Illustrative environment"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone · 示例环境"
-          }
         }
       }
     },
@@ -1243,12 +793,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ORIGINAL NOTE"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原始描述"
           }
         }
       }
@@ -1261,12 +805,6 @@
             "state": "translated",
             "value": "Add an example issue to populate this sample page."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "添加示例问题以填充此样本页。"
-          }
         }
       }
     },
@@ -1276,12 +814,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "SAMPLE · NOT AN EXPORTED FILE"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示例 · 非已导出文件"
           }
         }
       }
@@ -1293,12 +825,6 @@
             "state": "translated",
             "value": "MADE FOR YOUR TESTING FLOW"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "融入你的测试流程"
-          }
         }
       }
     },
@@ -1308,12 +834,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quiet by design."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "轻巧，专注。"
           }
         }
       }
@@ -1325,12 +845,6 @@
             "state": "translated",
             "value": "Capture when you choose. Keep your attention on the app you’re testing."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按需记录，将注意力留给正在测试的 App。"
-          }
         }
       }
     },
@@ -1340,12 +854,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "CAPTURE & PERFORMANCE"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "捕获与性能"
           }
         }
       }
@@ -1358,12 +866,6 @@
             "state": "translated",
             "value": "Efficient Mode"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "高效模式"
-          }
         }
       }
     },
@@ -1375,12 +877,6 @@
             "state": "translated",
             "value": "Default"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "默认"
-          }
         }
       }
     },
@@ -1390,12 +886,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continuous recording"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "持续录制"
           }
         }
       }
@@ -1407,12 +897,6 @@
             "state": "translated",
             "value": "Off"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关闭"
-          }
         }
       }
     },
@@ -1422,12 +906,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "This preview does not capture screenshots, record audio, or run in the background."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此预览不采集截图、不录音，也不在后台运行。"
           }
         }
       }
@@ -1439,12 +917,6 @@
             "state": "translated",
             "value": "INTELLIGENCE"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "智能辅助"
-          }
         }
       }
     },
@@ -1454,12 +926,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI suggestions"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI 建议"
           }
         }
       }
@@ -1471,12 +937,6 @@
             "state": "translated",
             "value": "Not connected"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未连接"
-          }
         }
       }
     },
@@ -1487,12 +947,6 @@
             "state": "translated",
             "value": "Optional review assistance in a future milestone. Your original notes remain the source of truth."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "后续阶段提供可选的审阅辅助，始终以原始描述为准。"
-          }
         }
       }
     },
@@ -1502,12 +956,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "YOUR WORKSPACE"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的工作区"
           }
         }
       }
@@ -1520,12 +968,6 @@
             "state": "translated",
             "value": "Sample data"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示例数据"
-          }
         }
       }
     },
@@ -1537,12 +979,6 @@
             "state": "translated",
             "value": "In memory"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅在内存中"
-          }
         }
       }
     },
@@ -1553,12 +989,6 @@
             "state": "translated",
             "value": "Cloud & accounts"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "云端与账号"
-          }
         }
       }
     },
@@ -1568,12 +998,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "None"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无"
           }
         }
       }
@@ -1586,12 +1010,6 @@
             "state": "translated",
             "value": "Example edits reset when this demo closes. No user screenshots are loaded."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关闭演示后示例更改将重置，不会载入用户截图。"
-          }
         }
       }
     },
@@ -1602,12 +1020,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS 27 · Design preview"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS 27 · 设计预览"
           }
         }
       }
@@ -1620,12 +1032,6 @@
             "state": "translated",
             "value": "Project name"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "项目名称"
-          }
         }
       }
     },
@@ -1636,12 +1042,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Session name"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "会话名称"
           }
         }
       }
@@ -1654,12 +1054,6 @@
             "state": "translated",
             "value": "Session details"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "会话信息"
-          }
         }
       }
     },
@@ -1670,12 +1064,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Design preview. Creates a sample session in memory; no capture or recording is started."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设计预览。仅在内存中创建示例会话，不会开始捕获或录制。"
           }
         }
       }
@@ -1688,12 +1076,6 @@
             "state": "translated",
             "value": "Create sample session"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "创建示例会话"
-          }
         }
       }
     },
@@ -1704,12 +1086,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "New sample session"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新建示例会话"
           }
         }
       }
@@ -1722,12 +1098,6 @@
             "state": "translated",
             "value": "Cancel"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消"
-          }
         }
       }
     },
@@ -1735,12 +1105,6 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "QAClipbook"
-          }
-        },
-        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "QAClipbook"
@@ -1756,12 +1120,6 @@
             "state": "translated",
             "value": "Sessions"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "会话"
-          }
         }
       }
     },
@@ -1772,12 +1130,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Captures"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "捕获"
           }
         }
       }
@@ -1790,12 +1142,6 @@
             "state": "translated",
             "value": "Review captures, then keep testing."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "先整理捕获，再继续测试。"
-          }
         }
       }
     },
@@ -1806,12 +1152,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Active sample session"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "进行中的示例会话"
           }
         }
       }
@@ -1824,12 +1164,6 @@
             "state": "translated",
             "value": "Paused sample session"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已暂停的示例会话"
-          }
         }
       }
     },
@@ -1840,12 +1174,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Review captured issues"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "查看已捕获问题"
           }
         }
       }
@@ -1858,12 +1186,6 @@
             "state": "translated",
             "value": "Pause sample session"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂停示例会话"
-          }
         }
       }
     },
@@ -1874,12 +1196,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resume sample session"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续示例会话"
           }
         }
       }
@@ -1892,12 +1208,6 @@
             "state": "translated",
             "value": "New session"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新建会话"
-          }
         }
       }
     },
@@ -1908,12 +1218,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Latest captures"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "最近捕获"
           }
         }
       }
@@ -1926,12 +1230,6 @@
             "state": "translated",
             "value": "Captured issues"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已捕获问题"
-          }
         }
       }
     },
@@ -1942,12 +1240,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save example changes"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存示例更改"
           }
         }
       }
@@ -1960,12 +1252,6 @@
             "state": "translated",
             "value": "Screenshot"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "截图"
-          }
         }
       }
     },
@@ -1976,12 +1262,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hide annotation"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隐藏标注"
           }
         }
       }
@@ -1994,12 +1274,6 @@
             "state": "translated",
             "value": "Show annotation"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示标注"
-          }
         }
       }
     },
@@ -2010,12 +1284,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Original notes are kept separately from edited observations. This is sample text."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原始笔记与修改后的观察记录分别保存。此处仅为示例文字。"
           }
         }
       }
@@ -2028,12 +1296,6 @@
             "state": "translated",
             "value": "Session report"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "会话报告"
-          }
         }
       }
     },
@@ -2044,12 +1306,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Layout sample only. No PDF is generated or shared."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅为排版示例，不会生成或分享 PDF。"
           }
         }
       }
@@ -2062,12 +1318,6 @@
             "state": "translated",
             "value": "Include in preview"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "预览包含"
-          }
         }
       }
     },
@@ -2078,12 +1328,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sample report"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示例报告"
           }
         }
       }
@@ -2096,12 +1340,6 @@
             "state": "translated",
             "value": "Illustrative first page · Not an exported file"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第一页示意 · 非已导出文件"
-          }
         }
       }
     },
@@ -2112,12 +1350,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your local testing notebook"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的本地测试笔记本"
           }
         }
       }
@@ -2130,12 +1362,6 @@
             "state": "translated",
             "value": "Capture"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "捕获"
-          }
         }
       }
     },
@@ -2146,12 +1372,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Capture control"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "捕获方式"
           }
         }
       }
@@ -2164,12 +1384,6 @@
             "state": "translated",
             "value": "On demand"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按需捕获"
-          }
         }
       }
     },
@@ -2180,12 +1394,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "This design preview does not capture screenshots, record audio, or run in the background."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此设计预览不会截图、录音或在后台运行。"
           }
         }
       }
@@ -2198,12 +1406,6 @@
             "state": "translated",
             "value": "Workspace"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "工作区"
-          }
         }
       }
     },
@@ -2214,12 +1416,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accounts"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "账号"
           }
         }
       }
@@ -2232,12 +1428,6 @@
             "state": "translated",
             "value": "Not required"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无需登录"
-          }
         }
       }
     },
@@ -2248,12 +1438,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Private by default"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "默认保护隐私"
           }
         }
       }
@@ -2266,12 +1450,6 @@
             "state": "translated",
             "value": "Sample content stays in this preview. No network service is connected."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "示例内容仅保留在此预览中，未连接网络服务。"
-          }
         }
       }
     },
@@ -2282,12 +1460,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checkout"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结账"
           }
         }
       }
@@ -2300,12 +1472,6 @@
             "state": "translated",
             "value": "Everyday tote"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日常托特包"
-          }
         }
       }
     },
@@ -2316,12 +1482,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Natural · Qty 1"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原色 · 数量 1"
           }
         }
       }
@@ -2334,12 +1494,6 @@
             "state": "translated",
             "value": "Delivery"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "配送"
-          }
         }
       }
     },
@@ -2350,12 +1504,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Free"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "免费"
           }
         }
       }
@@ -2368,12 +1516,6 @@
             "state": "translated",
             "value": "Total"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "合计"
-          }
         }
       }
     },
@@ -2384,12 +1526,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pay $24.00"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支付 $24.00"
           }
         }
       }
@@ -2402,12 +1538,6 @@
             "state": "translated",
             "value": "28 min"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "28 分钟"
-          }
         }
       }
     },
@@ -2418,12 +1548,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Illustrative first page of a QAClipbook report"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "QAClipbook 报告首页示意"
           }
         }
       }
@@ -2436,12 +1560,6 @@
             "state": "translated",
             "value": "Illustrative checkout with a note pointing to an unresponsive payment button"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结账页示意，标注指向无响应的支付按钮"
-          }
         }
       }
     },
@@ -2452,12 +1570,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Illustrative checkout with an everyday tote costing 24 dollars"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结账页示意，含价格为 24 元的日常托特包"
           }
         }
       }
@@ -2470,12 +1582,6 @@
             "state": "translated",
             "value": "%lld captures"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 次捕获"
-          }
         }
       }
     },
@@ -2486,12 +1592,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld captured issues"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 个已捕获问题"
           }
         }
       }
@@ -2504,12 +1604,6 @@
             "state": "translated",
             "value": "Issue #%lld"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "问题 #%lld"
-          }
         }
       }
     },
@@ -2520,12 +1614,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %lld sample captures"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · %lld 次示例捕获"
           }
         }
       }
@@ -2538,12 +1626,6 @@
             "state": "translated",
             "value": "%lld issues · %@"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 个问题 · %@"
-          }
         }
       }
     },
@@ -2551,12 +1633,6 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · v2.3.0 (452)"
-          }
-        },
-        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · v2.3.0 (452)"
@@ -2572,12 +1648,6 @@
             "state": "translated",
             "value": "Current test"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当前测试"
-          }
         }
       }
     },
@@ -2588,12 +1658,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "History"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "历史"
           }
         }
       }
@@ -2606,12 +1670,6 @@
             "state": "translated",
             "value": "Captured issues (%lld)"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已捕获的问题（%lld）"
-          }
         }
       }
     },
@@ -2622,12 +1680,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add screenshot"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "添加截图"
           }
         }
       }
@@ -2640,12 +1692,6 @@
             "state": "translated",
             "value": "Finish test"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结束测试"
-          }
         }
       }
     },
@@ -2656,12 +1702,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No screenshots yet. Add one when you find an issue."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "还没有截图。发现问题时添加一张。"
           }
         }
       }
@@ -2674,12 +1714,6 @@
             "state": "translated",
             "value": "Ready for your next test"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "准备开始下一轮测试"
-          }
         }
       }
     },
@@ -2690,12 +1724,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your finished test is in History, including every captured issue."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已结束的测试及其全部问题都保留在历史中。"
           }
         }
       }
@@ -2708,12 +1736,6 @@
             "state": "translated",
             "value": "Start test"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开始测试"
-          }
         }
       }
     },
@@ -2724,12 +1746,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Design demo. Save an example or cancel to return to your current test."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设计演示：保存示例，或取消并返回当前测试。"
           }
         }
       }
@@ -2742,12 +1758,6 @@
             "state": "translated",
             "value": "Save sample capture"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存示例截图"
-          }
         }
       }
     },
@@ -2758,12 +1768,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel screenshot"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消截图"
           }
         }
       }
@@ -2776,12 +1780,6 @@
             "state": "translated",
             "value": "Finish this test?"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结束本轮测试？"
-          }
         }
       }
     },
@@ -2792,12 +1790,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "All captured issues stay in History. Finishing clears the home screen; it does not delete your test."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "所有问题都会保留在历史中。结束后清空首页，不会删除本轮测试。"
           }
         }
       }
@@ -2810,12 +1802,6 @@
             "state": "translated",
             "value": "Export and finish"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导出并结束"
-          }
         }
       }
     },
@@ -2826,12 +1812,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finish and save to History"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结束并存入历史"
           }
         }
       }
@@ -2844,12 +1824,6 @@
             "state": "translated",
             "value": "Keep testing"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续测试"
-          }
         }
       }
     },
@@ -2860,12 +1834,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "There are no issues to export. You can still save this empty test to History."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有可导出的问题。仍可将本轮空白测试存入历史。"
           }
         }
       }
@@ -2878,12 +1846,6 @@
             "state": "translated",
             "value": "Export simulation"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导出流程演示"
-          }
         }
       }
     },
@@ -2894,12 +1856,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No PDF is created or shared. Choose an outcome to test this flow."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不会生成或分享 PDF。选择一种结果体验此流程。"
           }
         }
       }
@@ -2912,12 +1868,6 @@
             "state": "translated",
             "value": "Simulate successful export"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "模拟导出成功"
-          }
         }
       }
     },
@@ -2928,12 +1878,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Simulate export failure"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "模拟导出失败"
           }
         }
       }
@@ -2946,12 +1890,6 @@
             "state": "translated",
             "value": "Cancel export"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消导出"
-          }
         }
       }
     },
@@ -2962,12 +1900,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your current test changed. Return and create a new export before finishing."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当前测试已变更。请返回并重新生成导出，再结束测试。"
           }
         }
       }
@@ -2980,12 +1912,6 @@
             "state": "translated",
             "value": "Export failed. Your current test has not been finished. Return to retry or keep testing."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导出失败，当前测试仍保留。可返回重试或继续测试。"
-          }
         }
       }
     },
@@ -2996,12 +1922,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export failed. Your saved test is unchanged. Try again or cancel."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导出失败，历史测试未改变。可重试或取消。"
           }
         }
       }
@@ -3014,12 +1934,6 @@
             "state": "translated",
             "value": "Cancelling or failing an export never finishes the current test."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消导出或导出失败都不会结束当前测试。"
-          }
         }
       }
     },
@@ -3030,12 +1944,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finished tests stay here. Review, edit, or export their captured issues."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已结束的测试保留在这里，可查看、编辑或导出其中的问题。"
           }
         }
       }
@@ -3048,12 +1956,6 @@
             "state": "translated",
             "value": "No finished tests"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "还没有已结束的测试"
-          }
         }
       }
     },
@@ -3064,12 +1966,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finish your current test to save it here."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结束当前测试后，它会保存在这里。"
           }
         }
       }
@@ -3082,12 +1978,6 @@
             "state": "translated",
             "value": "Finished test"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已结束的测试"
-          }
         }
       }
     },
@@ -3098,12 +1988,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export report"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导出报告"
           }
         }
       }
@@ -3116,12 +2000,6 @@
             "state": "translated",
             "value": "Editing this history does not start or change your current test."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "编辑历史不会开始或改变当前测试。"
-          }
         }
       }
     },
@@ -3132,12 +2010,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test unavailable"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "测试不可用"
           }
         }
       }
@@ -3150,12 +2022,6 @@
             "state": "translated",
             "value": "Report"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "报告"
-          }
         }
       }
     },
@@ -3166,12 +2032,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try export flow"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "体验导出流程"
           }
         }
       }
@@ -3184,12 +2044,6 @@
             "state": "translated",
             "value": "Unsaved changes"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "有未保存的修改"
-          }
         }
       }
     },
@@ -3200,12 +2054,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save and leave"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存并离开"
           }
         }
       }
@@ -3218,12 +2066,6 @@
             "state": "translated",
             "value": "Discard changes"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "放弃修改"
-          }
         }
       }
     },
@@ -3234,12 +2076,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keep editing"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "继续编辑"
           }
         }
       }
@@ -3252,12 +2088,6 @@
             "state": "translated",
             "value": "Save your changes before leaving this issue?"
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "离开问题详情前，是否保存修改？"
-          }
         }
       }
     },
@@ -3268,12 +2098,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No captured issues"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "还没有捕获的问题"
           }
         }
       }
@@ -3286,12 +2110,6 @@
             "state": "translated",
             "value": "Add a screenshot from your current test."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从当前测试添加截图。"
-          }
         }
       }
     },
@@ -3302,12 +2120,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No current test"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有当前测试"
           }
         }
       }
@@ -3320,12 +2132,6 @@
             "state": "translated",
             "value": "Add a screenshot to begin. A test starts after the capture is saved."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "添加截图即可开始。保存首张截图后才创建测试。"
-          }
         }
       }
     },
@@ -3336,12 +2142,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your finished tests are in History. Add a screenshot to start a new test."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已结束的测试都在历史中。添加截图即可开始新一轮测试。"
           }
         }
       }
@@ -3354,12 +2154,6 @@
             "state": "translated",
             "value": "Preview or export without finishing this test. Demo only; previous report versions are not retained."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "预览或导出不会结束当前测试。此为演示，不保留以往报告版本。"
-          }
         }
       }
     },
@@ -3370,12 +2164,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start a test now, or add a screenshot to begin when it saves."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可以先开始空白测试，也可添加截图，在保存后开始测试。"
           }
         }
       }
@@ -3388,12 +2176,6 @@
             "state": "translated",
             "value": "Finished tests stay in History. Start a test or add your next screenshot."
           }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已结束的测试保留在历史中。可以开始测试，或添加下一张截图。"
-          }
         }
       }
     },
@@ -3404,12 +2186,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporting keeps this test active."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导出不会结束当前测试。"
           }
         }
       }

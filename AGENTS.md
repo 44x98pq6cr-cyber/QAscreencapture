@@ -1,6 +1,9 @@
-# QAClipbook（原 BugNote）— Codex 团队工作约定
+# SnapNarrate（原 QAClipbook / BugNote）— Codex 团队工作约定
 
 ## 范围与当前状态
+- 2026-10-22 用户最新 UX2 决策优先：品牌 SnapNarrate，产品界面仅英文；以所选 V1 Project First 图为基线，Projects 首页显示唯一当前项目＋历史项目，四个 tab Projects/Captures/Reports/Settings，中间＋是独立动作并弹出 Screen recording / Screenshot + voice note 气泡选择。Captures、Reports 默认全部项目，可按项目筛选。当前项目是单轮测试容器，不再嵌套多个会话。
+- 用户授权重做 UI/UX 原型、短引导及审查，不代表正式录屏能力已实现或 M0/录屏真机 gate 已通过。录屏与截图是两条显式选择路径，不静默从低开销模式开启持续录制。UX1 单首页/独立历史按键与双语要求被本决定覆盖，其安全约束保留；见 docs/ux/revision-03.md。
+
 - 用户当前授权：团队模板已迁移，现按 docs/PLAN.md 开始本地 BugNote M0；未授权越过 M0 gate 实现整个 App。
 - 用户后续授权：UI v2 视觉已认可并要求上传 GitHub；使用现有团队完成 UX 规格、原型、独立审查、测试方案和用户审批。正式业务开发须先获具体 UX 方案批准，并通过 M0 真机 gate；本轮不自动进入 M1/M2。审批入口 docs/ux/approval.md。
 - 用户最新 UX1 决策：只有一个当前测试＋历史；取消截图回首页即可直接结束；结束选导出并结束／存历史并结束／继续；“清空”只清首页而保留历史，导出失败／取消不结束。关键次按钮需清楚外形。该决策优先于原 Scope 的多会话前台及旧三tab设计，见 docs/ux/revision-02.md。旧UX0通过记录只对应64e2c85，不代表新版本或用户审批。
@@ -35,7 +38,7 @@
 - 文件 staging → 原子 ready → 单一 importer → SwiftData，按 capture UUID 幂等，覆盖崩溃恢复、取消、低空间和重复投递。
 - 原截图与原始转写不可变；编辑、标注和 AI 建议分开保存。AI 不编造步骤、根因或严重程度。
 - Swift 严格并发、明确 actor 隔离、可取消异步；不使用不安全标记掩盖问题。业务逻辑不依赖 SwiftUI，平台服务可注入替身。
-- 系统控件优先。界面文案用 String Catalog；支持英文/中文、Dynamic Type、VoiceOver、深色、减少动态效果和至少 44pt 点击区域。
+- 系统控件优先。界面文案用 String Catalog；产品仅英文；保留用户输入原文、Dynamic Type、VoiceOver、深色、减少动态效果和至少 44pt 点击区域。
 - 只在工程确实使用 buildable folders 时假定新文件会自动加入 target。不要声称不存在的 target、签名、warnings-as-errors 或 CI 已配置。
 - Xcode 工程变更使用可用的 Xcode 工具或经过验证的工程生成/编辑方式；新增第三方依赖必须有必要性说明，不能静默添加。
 

@@ -1,155 +1,88 @@
-# QAClipbook UX1 流程、状态与短文案
+# SnapNarrate · UX2 路径与状态
 
-2026-10-21。适用 [UX1 规格](../UX.md)，取代 UX0 多会话前台流程；**待新版审查及用户批准**。以下是设计契约；原型仅能证明其明示覆盖的模型行为，系统听写/分享、持久化/重启、真机无障碍仍须单独验证。
+2026-10-22。当前契约见 [UX](../UX.md)；仅首页 V1 Project First 为已选方向。以下英文是产品文案，中文为团队说明。所有真实系统录制/分享/听写与持久化行为均须另验，不由原型证明。
 
-## F01 首页与开始 · AC-UX1-01、02、10
+## F01 首次进入与底部导航 · AC-SN-01、06、07
 
-- 首次打开直接是简洁首页，不先要求项目、分类、AI、账号或一长串权限。可跳过捕获方式指南；捕获设置“未测试”不会因点过按钮变为“已成功”。
-- 无当前：黄按钮“开始测试”、描边“导入截图”，顶部描边“历史”“设置”。点开始直接创建日期时间默认标题的当前测试；可选名称/版本/测试者之后在详情中编辑，不设必填项目。
-- 有当前：标题“当前测试”，名称及问题数；添加截图为黄色主按钮，**结束当前测试为同屏明确描边按钮**。下面直接列问题，不需要“进入会话”。已有当前不提供新建另一轮或暂停切换。
-- 问题行整行可点击，截图与描述相邻，显示待补充描述/未设置，而不编造默认严重度。当前列表提供明确的“导出 PDF”按钮；它只导出，不自动结束。
-- 历史和设置用有边框、有标签的次按钮；返回首页保留当前，历史编辑只改该历史对象和其报告版本。没有常驻 Projects/Sessions/Reports 标签栏。
-- 普通字号首屏可看到结束；大字时允许重排/滚动，固定操作区不能遮内容或键盘，不可删掉动作。新问题不抢焦点或把编辑中的对象切走。
+首页内容顺序：品牌 SnapNarrate → Projects / Pick up where you left off. → Current project 卡片（有当前时）→ Past projects（按最近结束时间；名称、日期、capture 数）→ 安全区留白。空态写 Start your first project.，显示 Start project 和 Use + to add a capture.；已有当前仅 Continue testing、Finish project，不显示第二个 Start。历史整行有方向提示，可直达详情，无 History 按钮。
+
+底部 Projects / Captures / Reports / Settings 与中央黄色 Add capture 独立。点击 tab 保留各自滚动/筛选，选择器取消回原 tab/位置。Captures、Reports 初始 All projects；筛选菜单可返回 All projects，空结果为 No captures in this project. / No reports in this project.，有 Clear filter。数据未加载为 Loading…，不能假报空。失败 Retry，不自动删本地内容。
+
+首次亮显 2 tips：＋ → 项目区；Next、Done 完成共 2 次点按，任意 Skip 1 次退出。不强制等待、不请求权限，关闭回原焦点；Settings 的 Replay quick tour 可重开。记录 start/finish 时间和实际点击，用户停下来询问或离开记中断；8–12 秒仅预算。完成后首次捕获点击/耗时另测，OS 同意/权限耗时独列。
+
+## F02 ＋气泡与目的地 · AC-SN-02、03
+
+```mermaid
+flowchart TD
+ P[任意 tab / 过去项目详情] --> A[Add capture · 显示当前目标]
+ A --> R[Screen recording]
+ A --> S[Screenshot + voice note]
+ A -->|关闭 / 点遮罩 / 系统返回| P
+ S --> I[选择已存在截图 / 查看 Shortcut 方法]
+ I -->|无选择取消| P
+ I --> N[语音 / 键盘 / 仅图]
+ N -->|保存完整原件成功| C[当前项目 · 新 capture]
+ N -->|未保存退出| G[Save / Discard / Keep editing]
+ G -->|放弃并确认| P
+```
+
+气泡固定两项，不使用 New screenshot；展开有轻微出现动画，Reduce Motion 直接呈现。高亮＋变为 Close capture menu，背景关闭不改变筛选或当前项目。
+
+选择器写 Saving to: {name}；无当前写 A new project will start when you save。只打开或取消不创建项目，首次 successful commit 才发布默认日期项目。显式 Start project 可直接建空当前；重击幂等。任何项目筛选都不是写入目标选择器。从过去项目开＋仍明确归当前；没有当前则新建，不往过去记录追加。
+
+图片获得后先安全保留再语音。若已 durable 保存，关闭描述保留图片并标 Needs description；若仅在未提交草稿中，离开有 Save screenshot / Discard draft / Keep editing，保存失败仍留输入。Discard 单独说明唯一未提交副本风险。Shortcut 全链取消未调用保存时不得说图片已保留。
+
+首次有效接收绑定 UUID/目标；相同 UUID 重试同结果，不复活旧项目。不同内容同 ID 保留冲突待处理。late bound ended project 提示 Original project has finished. This capture has not been saved.，允许明确恢复，不能自动改投。保存成功只在原文件/原文/metadata 完整提交后；已落盘未入库显示 Saved. Finishing import…。
+
+## F03 录制 · AC-SN-04、05
+
+1. 选 Screen recording → 准备页，说明选择的项目、录制可能包含敏感内容、麦克风默认 Off。Start recording 是明确确认；Cancel 无副作用。
+2. 真实版本由平台能力决定是否/如何显示系统同意与选择；拒绝回准备页，文字 Recording did not start.，给 Try again / Back to Projects。绝不显示虚假 Recording。
+3. 开始后显示 Recording、真实计时、Stop recording。用户主动启用麦克风才申请所需权限；拒绝有 Continue without microphone / Cancel。不能许诺后台/跨 App 任意控件或自动拉回另一个 App。
+4. Stop recording → Saving recording… → Saved 才加入 capture；停止不是 Finish project。失败显示 Recording not saved. Keep the available source and retry.，只有真正存在可恢复原件才给 Recover。
+5. 录制中点 Finish project：Stop and save recording / Keep recording。选择停止仍先完成提交，失败保持当前，之后返回明确结束选择，不能自动把停止当结束确认。
+6. 中断/低空间/系统停止分别保留真实状态；不把不完整素材称为完整，不暗中继续录音。系统退出/杀进程/锁屏需真机 spike。
+
+**当前预览** 必须显示 Simulation / Simulate recording / Stop simulated recording 等边界；样例文件/倒计时不触发系统、不算录屏成功。真实流程和系统术语仍待平台核验，不以动画代替。
+
+## F04 首页直接结束与导出 · AC-SN-05、08
+
+点击首页 Finish project，未保存编辑先处理，录制/pending 则说明数量与 Resolve captures；不隐藏结束入口，也不丢草稿。
+
+> **Finish this project?**
+> All captures and notes will stay in Past projects.
+> **Export and finish**
+> **Finish and keep records**
+> **Continue testing**
+
+关闭、下滑、Continue 都保持当前。Finish and keep records 原子复核 current/版本/pending，成功移入首页 Past projects；失败 Project has not finished. Retry or continue testing.。空轮允许保留，0 captures 不生成空报告。
 
 ```mermaid
 stateDiagram-v2
-  [*] --> NoCurrent
-  NoCurrent --> Current: 显式开始 / 首张原件成功保存
-  Current --> Import: 添加截图
-  Import --> Current: picker取消 / 保存 / 返回
-  Current --> FinishChoice: 首页结束当前测试
-  FinishChoice --> Current: 继续测试
-  FinishChoice --> Export: 导出并结束
-  FinishChoice --> Archived: 结束并存入历史且边界校验成功
-  FinishChoice --> Current: 待保存阻止 / 状态写失败
-  Export --> Current: 取消 / 失败 / 结果未知 / 快照过期
-  Export --> Archived: 明确完成且原子校验通过
-  Archived --> NoCurrent: 完整历史可见 / 首页清空
+ [*] --> Configure
+ Configure --> Generating: 固定项目与内容版本
+ Generating --> Preview: 完整文件生成
+ Generating --> Current: 取消 / 失败
+ Preview --> Sharing: 用户明确分享
+ Preview --> Current: 返回 / 取消
+ Sharing --> Current: 取消 / 失败 / 结果未知
+ Sharing --> Recheck: 系统明确报告完成
+ Recheck --> Current: 普通导出 / 版本变化 / pending / 归档失败
+ Recheck --> Past: 结束意图且版本一致，原子归档成功
 ```
 
-“当前”只表示新捕获的本轮归属，不表示系统在持续录音/录屏。结束也不会停止一个本来不存在的后台录制。
+普通 Export report 从详情/Reports 进入，无结束意图。预览显示 Included captures、项目和版本；Export and finish 才写 Sharing successfully will finish this project. Cancel to keep testing.。生成成功≠分享成功≠已检查 Files；系统完成后还需复核，未知保持当前。已完整报告保留，再分享不重复生成；过时标 Updated captures available，不能用旧报告结束。历史 A 编辑只使 A 的报告过时，不影响当前 B。
 
-## F02 捕获、取消与归属 · AC-UX1-01、05、06
+录制的 PDF 条目提供类型、时长、描述与真实可用预览；PDF 不嵌可播放原视频。界面明确 PDF includes video details, not playable video.；Share original recording 在 capture 详情独立执行。任何打包视频/生成帧/链接能力不因本规格自动存在。
 
-主链仍是系统截图 → 系统听写 → Save QAClipbook Issue。截图必须早于听写 UI。真实动作名、参数、取消传播、前后台切换及本地安全副本要由 M0 真机证据证明；不能承诺任意 App 自动返回或取消一定送达空文。
+## F05 过去记录、编辑与恢复 · AC-SN-08
 
-| 条件 | 处理和可见出口 |
-| --- | --- |
-| picker 取消，尚未选择或接收图 | 回首页，不建问题/空轮、不报错；当前测试和结束按钮不变。 |
-| App 内已选图但尚未保存，退出 | “保存截图并返回／放弃此次导入／继续编辑”；放弃只清未提交临时副本，外部源和已保存原件不删。 |
-| 首次有效保存请求到达，有当前 A | 固定 UUID、接收时间、A；直接保存，无前台项目/会话选择。 |
-| 首次有效保存请求到达，无当前 | 先保留临时轮 ID 并固定本请求归属，首张原件成功 commit 才原子发布当前。并发请求共用该临时轮；期间显式开始沿用此 ID，不另建一轮。取消或首张保存失败仍是无当前首页，保留可恢复输入及明确处理出口，不制造要用户结束的空轮。 |
-| 同 UUID 相同原图/原文重试 | 沿用首次归属；已保存返回原结果，未完成继续原事务。若原轮已结束，不重新创建当前或追加重复。 |
-| 同 UUID 不同内容 | 保留两份待处理，不覆盖；“处理捕获”入口明确查看冲突后另存新捕获或取消。 |
-| 有效请求已接收但未 commit | 有当前显示待保存；无当前显示待处理输入而不发布空测试；重试/明确放弃可用。结束被阻止，不因返回首页或点结束自动删。 |
-| 原图/原文/metadata 完整 durable commit | 才报“已保存”；未入库显示“已保存，待整理”，且计入本轮数量与结束范围。 |
-| 本轮已归档，晚到旧轮绑定请求 | 不写历史、不自动改投新轮。显示“原测试已结束，此次尚未保存”；用户选择另存到当前/新轮（新操作/新 ID）或取消。保留实际可保留的输入，不能保证已丢失的系统内存。 |
-| 归档后新的无旧轮绑定请求 | 以接收时唯一当前为准；无当前则开始新一轮。反馈明确“已开始新测试并保存”，不暗中追加上一轮历史。 |
-| 系统听写取消，Intent 未收到 | 不显示已保存。核对已验证的安全副本，再从 Files/Share 导入；无副本则明确无法确认保图，回测试页面重新截图。 |
-| 空文确实送达、语音拒绝/失败 | 保留原图及原空文/实际部分文本；可打字或只存图，标待补充。不能把空字符串单元测试当系统取消保图证明。 |
-| 低空间/无权限/无效图/中断 | 未 commit 不报成功；指出失败项与重试/保留源图出口。已 commit 包继续恢复；坏包不能阻健康包。 |
+过去记录默认查看，标签 Finished project；截图/录制按时间排列，点击进详情。显式 Edit，Save changes；退出保护 Save changes / Discard changes / Keep editing。标注 Done 只回父草稿，详情 Save 才发布；失败保留草稿，原图/原始转写不变。过去项目不会被 Continue 或重新激活；新捕获不能静默归进去。
 
-旧 Shortcut 中的可选显式会话 ID 不再是用户日常路由功能；如仍收到旧绑定，验证它仍是当前，失效时明确待处理而不忽略后静默改存。默认项目设置、会话选择器及 Quick Capture 分配从普通前台移除；恢复入口只是异常处理，不是第二个用户要管理的收件箱。
+永久删除位于详情管理，独立确认 Cannot be undone，列明本地原件、编辑、报告和已提交关联包；结束从不调用删除。已提交归属包按协调边界纳入，旧请求不复活，失败显示实际剩余与 Retry。外部已分享副本不撤回。
 
-## F03 首页结束与历史 · AC-UX1-02、03、05、08
+恢复逐项显示安全 ID、时间、实际错误与 Retry；复用 UUID，坏包不挡健康包，不以“最新照片”代替缺图。日志无原图/原文/个人资料；诊断预览并 opt-in，不自动外传。权限按需，拒绝有键盘、只图、无麦克风或返回，不循环授权。
 
-点首页“结束当前测试”即打开选择面板，不导航到会话详情：
+## 证据边界
 
-> **结束当前测试？**
-> 本轮 {n} 个问题会保留在历史，首页将清空。
-> **导出并结束**
-> **结束并存入历史**
-> **继续测试**
-
-第一项黄底黑字；第二项明确描边；第三项也有按钮边界。两种结束都不采用垃圾桶、红色“清空”或不可恢复删除的语义。所有系统关闭手势等价“继续测试”；没有关闭面板后偷偷结束。
-
-1. 未保存编辑先处理保存并离开/放弃修改/继续编辑，保存失败不进入结束操作。
-2. 存在已接收未 commit 捕获时显示“还有 {n} 项待保存，请先处理”；提供“处理捕获”“继续测试”。不让永久等待挡住所有出口。明确放弃本地未提交副本需独立确认，不混在结束确认里。
-3. 选“结束并存入历史”：确认当前 ID 未变、没有未提交事务，把所有已 commit 捕获（包括待导入包）和原件/编辑/报告归入历史，并原子移除 current。数据库显示尚未整理时仍可在历史看到待整理状态，不回报数据不存在。
-4. 归档写入失败、并发版本变化或校验发现新请求：当前保持，说明“尚未结束”，重试或继续。不会出现首页空了而历史没有。
-5. 成功回无当前首页，反馈“测试已存入历史”，有明确“查看历史”按钮。历史按结束时间列名称、时间、问题数，进入仍可查看/显式编辑/导出，但没有恢复为当前、暂停/继续或切换会话。
-6. 0 问题也可以结束并存历史；导出按钮说明“还没有可导出的问题”，不生成空 PDF、不强迫永久删除空轮。
-
-**归档边界**由归属/内容写入和结束共享的协调顺序定义，不靠 UI 时钟猜测。先 commit 的包属于结束范围；先接受但未 commit 的请求阻止完成；归档边界后旧轮不能再 commit。重启需恢复一致 current/history 状态，不能存在两个当前或已清首页却没历史的半结束结果。这是未来实现需要证明的要求，当前不是持久化能力证明。
-
-## F04 PDF、导出并结束与并发 · AC-UX1-04、05、09
-
-普通“导出 PDF”成功后仍保留当前；**仅从结束选择进入的“导出并结束”**才有完成后结束意图。预览中明确写明“分享完成后结束；取消则继续当前测试”，不能把二者混淆。
-
-```mermaid
-stateDiagram-v2
-  [*] --> Configure
-  Configure --> Generating: 校验原件 / 固定版本 V
-  Generating --> Preview: 生成完整本地文件
-  Generating --> Current: 取消 / 失败
-  Preview --> Sharing: 分享或存储
-  Preview --> Current: 返回 / 取消
-  Sharing --> Current: 取消 / 失败 / 完成结果未知
-  Sharing --> Check: 系统明确报告完成
-  Check --> Current: 版本已变 / 新待保存 / 归档失败
-  Check --> Archived: 结束意图且 V 一致 / 无 pending / 原子完成
-  Check --> Current: 普通导出，无结束意图
-```
-
-| 场景 | 必须结果 |
-| --- | --- |
-| 0 条、缺图、低空间、写入失败 | 具体提示，提供回列表修复/重试；不生成假完整 PDF，不跳过问题，不覆盖上一完整报告，不结束。 |
-| 生成取消 | 清理不完整临时 PDF，保留源图、原文、编辑及旧完整报告；回当前，可重试或普通结束。 |
-| 分享面板取消/目标失败/结果未知 | 不结束当前；已完整生成的本地 PDF 保留，可再分享。仅打开 sheet 绝不说已导出或已存 Files。 |
-| 分享报告为完成，但当前内容已更新 | 当前保持，旧报告标“有更新”；提示重新生成，或回结束选择改为“结束并存入历史”。已新增问题完整保留，不被旧快照吞掉。 |
-| 分享完成且版本一致 | 若是导出并结束，最后再原子检查 current/版本/pending，通过后归档；否则保留当前。归档失败明确“报告已生成，测试尚未结束”，不要求删图重来。 |
-| 新捕获恰好与最终归档同时发生 | 按共享边界排序：先接收未提交则不能结束；先 commit 则版本变并保留当前；归档先完成则新无绑定请求进入新轮并明确告知。 |
-
-快照版本在新增/删除/修改/排序问题、标注、报告设置变更时失效；同一已保存包由 ready 完成入库且内容不变，不应冒充新问题。历史 A 的编辑不更改当前 B 的版本。报告固定所含 issue ID/顺序/内容和语言设置；旧版本有生成时间/数量及更新标识。分享旧版必须明示，不会用于导出并结束当前。
-
-配置以 A4 为默认，Letter 可选，封面/汇总/元信息/图片密度折叠为次选项；主步骤保持配置→生成→预览→分享。每图后紧跟对应描述，长中文/英文/emoji 分页可读、不裁剪。Original/English/中文切换模板和人工报告稿；无实际翻译能力时标正文保留原文，不新增 AI 前置。
-
-系统 completion 的真实含义和各分享目标需要设备验证；报告“完成”也不等于已独立验证 Files 中的文件，QA 仍需独立重开核对。没有明确完成回调时保持当前，提供清楚的“返回测试”和结束选择，不猜成功。
-
-## F05 编辑、标注、删除与恢复 · AC-UX1-07、08、11
-
-详情顺序为截图→描述→补充字段，原文只读展开。显式“保存更改”按钮；保存中防重复提交，失败保留输入。返回/切页/手势/外跳保护三选“保存并离开／放弃修改／继续编辑”；只有保存成功才执行原跳转。
-
-标注工具有清楚容器和标签，支持缩放、箭头/圈/自由画/文字、撤销/重做/重置；原图坐标保持正确。标注“完成”只更新父页草稿，详情保存才正式发布；放弃父草稿同时放弃其未发布标注，原图和已保存版不变。追加语音不覆原始听写，权限拒绝仍可键盘。
-
-历史详情可显式编辑，清楚标“历史记录”；保存只更新该对象并使关联 PDF 过期，不激活它、不转移当前、不把新捕获写进去。复制问题必须是明确的新对象/新 ID，不以重试幂等名义造重复。
-
-永久删除仅在问题/历史详情的次级管理或设置内，不能放入结束三选。确认披露问题、原图原文、编辑/标注、已 durable 关联 inbox 包及包含这些素材的本地报告都会删除且不可撤销；外部 Files/相册/分享副本独立。删除与 capture commit 共享屏障：屏障前已提交并实际归属此对象的素材纳入删除，屏障后旧请求禁止提交/复活，不能降级转存当前绕过删除。尚未提交副本如将清理必须明确披露；系统外部输入未必可恢复。不完整删除显示实际残留/重试，不回报假清空。
-
-恢复按项展示安全 ID、来源时间与错误，原文/图不写普通日志。重试复用 UUID；冲突保留双方；坏包不阻健康包。缺图只给真实可用副本的重新导入，不自动拿“最新照片”替代。删除失败包另确认它可能是唯一副本。诊断 opt-in、先预览、默认无原图/原文/个人标识，不自动上传。权限拒绝和中断均有打字/只图/重试/返回出口，不循环授权。
-
-## 关键英文 / 简体中文文案
-
-| 场景 | English | 简体中文 |
-| --- | --- | --- |
-| 首页无当前 | Ready to test. | 准备开始测试。 |
-| 首页有当前 | Current test | 当前测试 |
-| 开始 | Start testing | 开始测试 |
-| 导入 | Import screenshot | 导入截图 |
-| 主操作 | Add screenshot | 添加截图 |
-| 首页结束 | Finish current test | 结束当前测试 |
-| 次入口 | History / Settings | 历史／设置 |
-| 独立导出 | Export PDF | 导出 PDF |
-| 结束标题 | Finish this test? | 结束当前测试？ |
-| 结束说明 | All {n} issues will stay in History. Your home screen will be cleared. | 本轮 {n} 个问题会保留在历史，首页将清空。 |
-| 结束首选 | Export and finish | 导出并结束 |
-| 不导出结束 | Finish and keep in History | 结束并存入历史 |
-| 不结束 | Continue testing | 继续测试 |
-| 待保存阻塞 | {n} captures are still being saved. Resolve them before finishing. | 还有 {n} 项待保存，请先处理再结束。 |
-| 恢复按钮 | Resolve captures | 处理捕获 |
-| 结束成功 | Test kept in History. | 测试已存入历史。 |
-| 新轮保图 | A new test was started for this capture. | 已为此次捕获开始新测试。 |
-| 分享取消 | Sharing cancelled. Your test is still current; the report is kept on this device. | 已取消分享。当前测试保持不变，报告保存在本机。 |
-| 导出失败 | Export failed. Your test and captures are unchanged. | 导出失败。当前测试和捕获内容保持不变。 |
-| 快照过期 | This test changed. Generate a new report before finishing. | 测试内容有更新，请重新生成后结束。 |
-| 归档失败 | Report ready. The test has not finished. Retry or continue testing. | 报告已生成，测试尚未结束。可重试或继续测试。 |
-| 旧轮晚到 | The original test has ended. This capture has not been saved. | 原测试已结束，此次捕获尚未保存。 |
-| 落盘 | Saved. Waiting to appear in the list. | 已保存，等待整理到列表。 |
-| 未落盘 | Not saved. Keep your source image and try again. | 尚未保存，请保留原图后重试。 |
-| 系统取消未知 | We cannot confirm the screenshot was saved. Check your backup or capture it again. | 无法确认截图已保存。请检查安全副本，或重新截图。 |
-| 空文/严重度 | Needs description / Unset | 待补充描述／未设置 |
-| 编辑保护 | Save changes and leave / Discard changes / Keep editing | 保存并离开／放弃修改／继续编辑 |
-| 历史编辑 | Edit historical record | 编辑历史记录 |
-| 真正删除 | Permanently delete this record and its local files? This cannot be undone. | 永久删除此记录及其本地文件吗？此操作无法撤销。 |
-
-动作动词跨页面保持一致；“结束并存入历史”不缩成含混的“清空”。文案数量用本地化规则，反馈与 VoiceOver 播报一致。当前英中运行时和 iPhone 无障碍验证均 **NOT RUN**。
+新版 AC-SN-01…08 是测试索引，不是通过数。浏览器内存模型不证明 App Group、音视频、持久化、系统 completion、实际 PDF 和 iPhone 无障碍。UX0/UX1 截屏与模型结果只作历史；本版独立执行后才更新 QA 报告。真机缺失项 **NOT RUN**，不重启有 PosterBoard 问题的模拟器。
