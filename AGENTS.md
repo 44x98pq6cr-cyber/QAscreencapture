@@ -1,6 +1,7 @@
 # SnapNarrate（原 QAClipbook / BugNote）— Codex 团队工作约定
 
 ## 范围与当前状态
+- 2026-10-22 用户已明确批准 SnapNarrate UX2 / V1 Project First（设计快照3da4cde），批准范围见 docs/ux/approval-20261022.md。新会话按该方案继续开发，不重新访谈或重复索取同版UX批准；真人四任务未提供逐项日志，不伪填PASS。M0/录屏真机gate仍NOT RUN。
 - 2026-10-22 用户最新 UX2 决策优先：品牌 SnapNarrate，产品界面仅英文；以所选 V1 Project First 图为基线，Projects 首页显示唯一当前项目＋历史项目，四个 tab Projects/Captures/Reports/Settings，中间＋是独立动作并弹出 Screen recording / Screenshot + voice note 气泡选择。Captures、Reports 默认全部项目，可按项目筛选。当前项目是单轮测试容器，不再嵌套多个会话。
 - 用户授权重做 UI/UX 原型、短引导及审查，不代表正式录屏能力已实现或 M0/录屏真机 gate 已通过。录屏与截图是两条显式选择路径，不静默从低开销模式开启持续录制。UX1 单首页/独立历史按键与双语要求被本决定覆盖，其安全约束保留；见 docs/ux/revision-03.md。
 

@@ -1,6 +1,6 @@
 # SnapNarrate · UX2 行为规格
 
-日期：2026-10-22（Australia/Melbourne）。**V1 · Project First 首页方向已由用户选择；本版具体交互、其余页面与引导仍待走查批准。** 这是设计契约，不是已实现能力声明。当前来源见 [revision-03](ux/revision-03.md)，详细路径见 [flows](ux/flows.md)，审批见 [approval](ux/approval.md)。
+日期：2026-10-22（Australia/Melbourne）。**用户已明确批准 UX2 / V1 Project First 方案（3da4cde），见 [批准记录](ux/approval-20261022.md)。** 这是设计契约，不是已实现能力声明。当前来源见 [revision-03](ux/revision-03.md)，详细路径见 [flows](ux/flows.md)，审批见 [approval](ux/approval.md)。
 
 本版替代 UX1 的单首页、无 tab、中文界面与 QAClipbook 品牌。保留最多一个当前项目、结束不删除、取消分享不结束、不可变原件与导出版本保护。[SCOPE](SCOPE.md) 原文不修改；用户已授权录屏**设计**，没有因此证明或实现跨 App 录制，也没有自动授权 M1/M2/P2 业务开发。
 

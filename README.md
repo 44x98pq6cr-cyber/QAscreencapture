@@ -8,7 +8,7 @@
 
 - [打开本机交互原型](http://127.0.0.1:8766/docs/ux/snapnarrate.html)：四页、气泡选择、项目筛选、结束/分享保护及两步可跳过引导。Settings 可 Replay quick tour；页面外 review tools 查看本地计时/点击数。
 - [原生设计工程与预览](DesignPreview/README.md)：四页及浅深、窄屏、气泡/引导图；macOS 离屏图不是 iPhone 截图。
-- [UX 审批入口](docs/ux/approval.md)、[一页任务单](docs/ux/signoff.md)、[本轮执行](docs/qa/UX2-execution.md)、[独立审查](docs/reviews/UX2-review.md)。首页方向已选，新完整流程待用户本人走查批准。
+- [UX 审批入口](docs/ux/approval.md)、[一页任务单](docs/ux/signoff.md)、[本轮执行](docs/qa/UX2-execution.md)、[独立审查](docs/reviews/UX2-review.md)。用户已批准UX2方案；见[批准记录](docs/ux/approval-20261022.md)和[开发交接](docs/DEVELOPMENT-HANDOFF.md)。
 - [当前进度](docs/PROGRESS.md)、[团队](docs/TEAM.md)、[里程碑](docs/PLAN.md)。原始 scope 保留，后续明确用户决定优先。
 
 ## 重现与限制
