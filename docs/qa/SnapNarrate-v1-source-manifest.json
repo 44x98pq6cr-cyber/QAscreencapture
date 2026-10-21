@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-22",
+  "baseline": "SnapNarrate native design V1 / Project First",
+  "git_parent": "a3bf5e0a71bf96e156c7ea8a2e3a788c6c7cb56a",
+  "note": "SHA-256 identifies this final design snapshot. The containing Git commit and PR identify delivery. Excludes this manifest itself and caches/signing/user media. Historic UX1 sources are frozen at a3bf5e0; shared document edits do not inherit its results.",
+  "files": [
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "sha256": "7526e8e2061f71ca62ce79100a9119e8842a31872bf5749d2411637e71495d77",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png",
+      "sha256": "96c3cf5b4993781dab2b98bd517df8c502a5c4c79a629eb6941743a06be7d579",
+      "bytes": 29967
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+      "sha256": "96c3cf5b4993781dab2b98bd517df8c502a5c4c79a629eb6941743a06be7d579",
+      "bytes": 29967
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/AppIcon.appiconset/AppIcon-Tinted.png",
+      "sha256": "3ed5bee7405e8f7b52822cf4cbc848556b96baaf56ce383a2bce1d730973344b",
+      "bytes": 29692
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "sha256": "01e1a23a9988f5a1c16fe0f1cc408a692497b6800d9ab0661ff15cdcc8ee0f42",
+      "bytes": 704
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNAccent.colorset/Contents.json",
+      "sha256": "7526e8e2061f71ca62ce79100a9119e8842a31872bf5749d2411637e71495d77",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNAccentSubtle.colorset/Contents.json",
+      "sha256": "c49b83c717323454d24356fcc497053a35de4010938e369f78bfbdef23aad498",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNBackground.colorset/Contents.json",
+      "sha256": "3517d674376d62690c74fdce3d8ec20f584e4bd10f9cd3bb11c5738ae3523142",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNBorder.colorset/Contents.json",
+      "sha256": "8971bf8faee3bd5f264a67e351b54d65e6954ee6514e62cd1350b34794ac7095",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNDanger.colorset/Contents.json",
+      "sha256": "1facfca65a9fe32a0b8273f2576ab461581129fd859adb970ada564c9df65668",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNDangerSubtle.colorset/Contents.json",
+      "sha256": "d0d92259d685df2146196af59875217f9d4fc4311c9e449b374afbcc4c6fd44a",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNPrimary.colorset/Contents.json",
+      "sha256": "17734eac3dc02864554078157ed78bf1d9e0aac1db2e3727964f346dfebb2ee2",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNPrimaryButtonText.colorset/Contents.json",
+      "sha256": "a067a201d55e688d67bf56ee88eabfc1b16647dac589f67e8ab061484fc23b72",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNSuccess.colorset/Contents.json",
+      "sha256": "113b2e91fb1e7d6281b359240a0db91cd5b1877d1cd7956546b2b9fc4207e365",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNSuccessSubtle.colorset/Contents.json",
+      "sha256": "746c4ecdbeed20d80dd382acf40db9dff1fce6c57dcbcebc4a8f753dd36c2515",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNSurface.colorset/Contents.json",
+      "sha256": "0015a3e2b7243ad870313772babb3a611891731368435b5fbf381fb30d81373c",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNSurfaceMuted.colorset/Contents.json",
+      "sha256": "5b2b285faf4f32912f8fe6a91ddcd5764d189d0827ebc1942164d82678c9a201",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNText.colorset/Contents.json",
+      "sha256": "af57ebefb4f28fe835d10bb4291e12bf6620e12f7c585622763d46557b963b78",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNTextSecondary.colorset/Contents.json",
+      "sha256": "1977e50c17c50081d518560a78c6fe5bea47660a5f5e7ae3296a2ae47c0e175d",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNWarning.colorset/Contents.json",
+      "sha256": "27fc2027d77debf5f58a665a73da07910e8717209dc0db3456b509aa353382d2",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BNWarningSubtle.colorset/Contents.json",
+      "sha256": "c49b83c717323454d24356fcc497053a35de4010938e369f78bfbdef23aad498",
+      "bytes": 690
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BugMark.imageset/BugMark-Dark.png",
+      "sha256": "cd37244c9a9bdee50ef6a38bd04cfc078d86c5dab0dafdd8bf4b13115aaba06f",
+      "bytes": 10928
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BugMark.imageset/BugMark-Light.png",
+      "sha256": "5de1a02236805ff89573a15e4c12bc65a68fb42ef822116642c439f8e609538f",
+      "bytes": 11694
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/BugMark.imageset/Contents.json",
+      "sha256": "585c2a836abf120b96394369134355fa3895cc9084d07e762cd54f1aedb5ba7c",
+      "bytes": 350
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Assets.xcassets/Contents.json",
+      "sha256": "a3393322cd7b4c1e0aa93bebe09abaa91ad891290d1225b0b5d10b5c6f216025",
+      "bytes": 59
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/BugNoteUIDemoApp.swift",
+      "sha256": "34ae4ea2f7738673dc744ef49f2af7209f8e5c1be675a893b5fb70a48bf6f5b2",
+      "bytes": 657
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/DesignSystem/BNBrandMark.swift",
+      "sha256": "8ac908e26550d3f1545ff3f584a333c083dd6dc5a02490ec09f026cb69bbf7f4",
+      "bytes": 924
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/DesignSystem/BNClipbookSketch.swift",
+      "sha256": "d8ea48e54cd4cff4e1337d2c76bec6ca1e12520f0628cc6c958c306cf05df19e",
+      "bytes": 2110
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/DesignSystem/BNComponents.swift",
+      "sha256": "229d17d2209f7b9becdc2cd6ba1399b33e1aaa7a693c4b68385d07a502c2ca60",
+      "bytes": 5279
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/DesignSystem/BNSampleScreenshot.swift",
+      "sha256": "4064c99bb5b0be3dc6cabde9504b9edaa286eece94b1b5dffa94ecdf457b5bef",
+      "bytes": 2748
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/DesignSystem/BNTokens.swift",
+      "sha256": "e0a6d9891e026f59152ad659d0db9c5cef012b7e189feb1fe5471e174c99d169",
+      "bytes": 3718
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/DesignSystem/BNUtilityLabel.swift",
+      "sha256": "28f4ca3418cfa22cbdce58d9a316134a0b9d6704207fa5be5a16a26b6cf28aea",
+      "bytes": 746
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Models/BNDemoData.swift",
+      "sha256": "56fc85f65f3820f4004cd35af40a7709850856d07a115b4235f03e4eda819cec",
+      "bytes": 5103
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Resources/Localizable.xcstrings",
+      "sha256": "3b81d7ee56a146974ad68b4d27a2c8f0dce58fb5e76b4b3a8fe12173fbc0a786",
+      "bytes": 50870
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNActiveSession.swift",
+      "sha256": "d64b109f244749bd013ed2d05609d22a4ee5cb4147e70f7ce848f489ed520f8a",
+      "bytes": 573
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNCaptureRow.swift",
+      "sha256": "df21d28bd43d596191d1d4bc0489928a2c8ec3b02ffdb33c1822ed4138ff2a63",
+      "bytes": 1181
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNCaptureSheet.swift",
+      "sha256": "e2331e5249dcce2dcf4839c4a57bb24e426750ab51fa407829e86dca3db24322",
+      "bytes": 968
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNDesktopRoot.swift",
+      "sha256": "9fa4fe849a0ff0f4d58e77cf99224f8ca7061e663fa74854dcb39b74115b5d55",
+      "bytes": 171
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNExportDemoSheet.swift",
+      "sha256": "4eb77d27affad2119b2efed535eea06a155680475464d5ca135be366a0960f0a",
+      "bytes": 2494
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNFinishTestSheet.swift",
+      "sha256": "d7fee359c0a656229ca635dfa5266fd59f0a2aa4c730300c3e2f932c0a4dc896",
+      "bytes": 1794
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNHistoryScreen.swift",
+      "sha256": "c5ff5abfbcc320fe5c19c438c5512b8aa6fec076701a915147aeb77cc6c95c61",
+      "bytes": 2409
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNHistoryTestScreen.swift",
+      "sha256": "c27f7a6095dcf570c1827ac7ce47ccb28f6c13a57e6f9a074643b7efe9ca1c06",
+      "bytes": 2030
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNHomeScreen.swift",
+      "sha256": "dc602ea29552b11cc4f54d5df7d4c116d6f76a49bbe613feb8802ebc7c10a3a4",
+      "bytes": 5399
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNIssueDetailScreen.swift",
+      "sha256": "f45e17aab1359c0662bba711be5467513ec201bf996ea62b31ba0d3d2473f2df",
+      "bytes": 7731
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNIssuesScreen.swift",
+      "sha256": "e00234faefc04041d302589303802b956ad7439a1a152ded0cb62c5abe83d149",
+      "bytes": 1370
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNReportPaper.swift",
+      "sha256": "4ec12a94bb23a88ecc01b10597db06f11ca4b5121c60f6a20bbdc7755ab3007b",
+      "bytes": 2520
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNReportsScreen.swift",
+      "sha256": "7b4e3a650fc5e4b01e5f6b4ac1ff6a5e3c0d5229bfc39c38cf082afb4a971a54",
+      "bytes": 2355
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNRootView.swift",
+      "sha256": "8b3eb6b32ca45c53cdb8897905f9eb874b18ca5419800f6cc8da291d85b3009d",
+      "bytes": 813
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNSettingRow.swift",
+      "sha256": "25e4663261b3282632812fd8467ceef8faaa6a70dc4a6b14936e363376723016",
+      "bytes": 851
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNSettingsScreen.swift",
+      "sha256": "bf7e4009dd316f87fa01b8a952f80986c3548158ebd9dc497f9ce561dbe3a901",
+      "bytes": 2863
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/Screens/BNTabContent.swift",
+      "sha256": "7333f9755b3173b1e2ce5222109084c0d897086d9507ad4e539d3d3f4155bc30",
+      "bytes": 237
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/SnapNarrate/SNComponents.swift",
+      "sha256": "ed1522395d4d6029f37c4415462886fbe0f8a503989ce43e27282f4dc7c2c64f",
+      "bytes": 5201
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/SnapNarrate/SNDesignStore.swift",
+      "sha256": "8a5cdb6c9006e6c480ade898d136c5fb951e5e5c0e1096ec95dba99fde780f7e",
+      "bytes": 7585
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/SnapNarrate/SNPages.swift",
+      "sha256": "078a0133eb329bfbd2c78639e7c6eddd6552683237ca4d45539901c0bd79868a",
+      "bytes": 10350
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo/SnapNarrate/SNRootView.swift",
+      "sha256": "4255cbf4f6d7bff2fee841a952e4057d97e44a863887f78088237c5062dd8f9a",
+      "bytes": 15239
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo.xcodeproj/project.pbxproj",
+      "sha256": "ba2fa288a6fcc773ebccaec1beb0ff0ff234beab8b88424c5d403e7d40660b81",
+      "bytes": 25376
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+      "bytes": 135
+    },
+    {
+      "path": "DesignPreview/BugNoteUIDemo.xcodeproj/xcshareddata/xcschemes/BugNoteUIDemo.xcscheme",
+      "sha256": "9e6170d8fc86a1be8dc7497d63fbae6836d98c93a8d963e11f1de0ab5a619ec1",
+      "bytes": 3359
+    },
+    {
+      "path": "DesignPreview/Design/tokens.json",
+      "sha256": "5afb648e720d695dfde92df75e17631534b114f3913f5f0e3c33da03d38270d4",
+      "bytes": 1958
+    },
+    {
+      "path": "DesignPreview/README.md",
+      "sha256": "31cce1b99658f518a30a385ed4be2ecbd2a2614d1b6707cd85dfc58bb6939031",
+      "bytes": 3279
+    },
+    {
+      "path": "DesignPreview/Reference/SnapNarrate-ProjectFirst.png",
+      "sha256": "dad99f5df8f3d7e4e0e2f5fe2459f4af4e45e8d831d68dd1c4e9fd4f249b82aa",
+      "bytes": 1486940
+    },
+    {
+      "path": "DesignPreview/Render/RenderMain.swift",
+      "sha256": "9aad668b0a2b8058573a9a61a489278aa525df0af03039b9c25d482207535c6e",
+      "bytes": 8122
+    },
+    {
+      "path": "DesignPreview/Render/SnapNarrateMain.swift",
+      "sha256": "fac80320d66413c7d55416552fcae6ec1061370c98fbd9224d7bb0262de87933",
+      "bytes": 7764
+    },
+    {
+      "path": "DesignPreview/Render/render.py",
+      "sha256": "01eece23d779b0a14cd15929afb7092c2b01e6e80d1749a9c59b670ecf92e586",
+      "bytes": 994
+    },
+    {
+      "path": "DesignPreview/Render/render_snapnarrate.py",
+      "sha256": "7aea1a569816a8be41b8284374bf24821e567082c7bc157a3b7509635c26ac12",
+      "bytes": 948
+    },
+    {
+      "path": "DesignPreview/project.yml",
+      "sha256": "a73aeb870cfc8b47a48363d29147af8867cda41b5b78c0cf5dd4a11a930e55f7",
+      "bytes": 1063
+    },
+    {
+      "path": "docs/DESIGN.md",
+      "sha256": "00fbeab19e022e7229d0535c4d5adb5cbd47080a5bd9c729f0bdba797a43259a",
+      "bytes": 2369
+    },
+    {
+      "path": "docs/design/SnapNarrate-design.md",
+      "sha256": "fe79fda445a726c0b23316f24b0157586fb244700577f3f3b69131d255a0425f",
+      "bytes": 8207
+    },
+    {
+      "path": "docs/qa/SnapNarrate-v1-report.md",
+      "sha256": "bfec6dfbea88ebc04a4ad268afb319258e03f49176c464b82c2599724fc56ddd",
+      "bytes": 3673
+    }
+  ]
+}

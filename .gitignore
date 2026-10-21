@@ -21,3 +21,4 @@ Secrets*.xcconfig
 .DS_Store
 __pycache__/
 *.pyc
+DesignPreview/Outputs/*.zip

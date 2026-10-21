@@ -1,0 +1,28 @@
+PASS 01 首次创建、必填项目与 setup；一活动会话需要明确切换
+PASS 02 模型转换保持输入不可变
+PASS 03 系统截图时不冻结路由；首接收前切换使用新活动目标
+PASS 04 首接收后切换/低空间重试保持 UUID 和冻结会话
+PASS 05 无活动/暂停后捕获进入 Quick Capture；之后可归入已结束会话
+PASS 06 取消听写且保存动作可达：仅存图、空原话、严重度 Unset
+PASS 07 系统取消导致保存未执行：不得成功；恢复需重新取得截图且不保证真实保图
+PASS 08 接收前不能成功；收到后输入不能改写冻结的原话
+PASS 09 相同捕获 UUID 重投只产生一次问题和一次会话修订
+PASS 10 低空间无假成功；离开未保存捕获有守卫，继续保留输入
+PASS 11 问题返回守卫：继续保草稿，放弃恢复已存数据和原始内容
+PASS 12 保存编辑、非破坏标注和撤回；同值 Save 不产生假新修订
+PASS 13 finish 要确认；结束后仍可打开问题、保存与导出
+PASS 14 空会话/未存修改不得导出；生成失败不创建版本
+PASS 15 报告配置保留、分享取消保版本；编辑后旧报告快照不变，新版递增
+PASS 16 同 UUID 异原话/异图为冲突，保留双方，不得假成功
+PASS 17 重复 UUID 原目标是 Quick Capture，新 Active 不把旧问题改投
+PASS 18 已成功的捕获切 tab 不触发未保存警告；结果保留
+PASS 19 保存并离开：成功才导航，失败保留原页、文字、标注
+PASS 20 重新激活 Finished 和切换另一个 Active：必须确认，取消不改变目标
+PASS 21 首次导出继承会话语言；用户设置按会话保留而不重置
+PASS 22 旧报告分享三选：取消保留、明确分享旧版或重新生成
+PASS 23 删除问题：先确认范围，取消不变；确认清相关历史报告、保留兄弟问题、防重放复活
+PASS 24 从未保存编辑进入删除也先保护草稿，再显示不可恢复确认
+PASS 25 捕获退出保存守卫：成功才离开，低空间/系统中断不假成功
+PASS 26 HTML 使用真实同源模型、脚本语法有效、无外部 URL / 持久化 API
+
+26 passed, 0 failed. Scope: in-memory UX model + inline JavaScript syntax only. Browser/iOS/Shortcuts/durable storage/PDF/accessibility runtime: NOT RUN by this script.

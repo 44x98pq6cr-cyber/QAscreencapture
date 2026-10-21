@@ -1,7 +1,14 @@
-# BugNote — Codex 团队工作约定
+# SnapNarrate（原 QAClipbook / BugNote）— Codex 团队工作约定
 
 ## 范围与当前状态
-- 用户当前授权：把上传的 iOS 团队模板适配到 Codex；尚未要求本轮实现整个 App。
+- 2026-10-22 用户已明确批准 SnapNarrate UX2 / V1 Project First（设计快照3da4cde），批准范围见 docs/ux/approval-20261022.md。新会话按该方案继续开发，不重新访谈或重复索取同版UX批准；真人四任务未提供逐项日志，不伪填PASS。M0/录屏真机gate仍NOT RUN。
+- 2026-10-22 用户最新 UX2 决策优先：品牌 SnapNarrate，产品界面仅英文；以所选 V1 Project First 图为基线，Projects 首页显示唯一当前项目＋历史项目，四个 tab Projects/Captures/Reports/Settings，中间＋是独立动作并弹出 Screen recording / Screenshot + voice note 气泡选择。Captures、Reports 默认全部项目，可按项目筛选。当前项目是单轮测试容器，不再嵌套多个会话。
+- 用户授权重做 UI/UX 原型、短引导及审查，不代表正式录屏能力已实现或 M0/录屏真机 gate 已通过。录屏与截图是两条显式选择路径，不静默从低开销模式开启持续录制。UX1 单首页/独立历史按键与双语要求被本决定覆盖，其安全约束保留；见 docs/ux/revision-03.md。
+
+- 用户当前授权：团队模板已迁移，现按 docs/PLAN.md 开始本地 BugNote M0；未授权越过 M0 gate 实现整个 App。
+- 用户后续授权：UI v2 视觉已认可并要求上传 GitHub；使用现有团队完成 UX 规格、原型、独立审查、测试方案和用户审批。正式业务开发须先获具体 UX 方案批准，并通过 M0 真机 gate；本轮不自动进入 M1/M2。审批入口 docs/ux/approval.md。
+- 用户最新 UX1 决策：只有一个当前测试＋历史；取消截图回首页即可直接结束；结束选导出并结束／存历史并结束／继续；“清空”只清首页而保留历史，导出失败／取消不结束。关键次按钮需清楚外形。该决策优先于原 Scope 的多会话前台及旧三tab设计，见 docs/ux/revision-02.md。旧UX0通过记录只对应64e2c85，不代表新版本或用户审批。
+- 用户此前授权：App 更名 QAClipbook，整体视觉可重做。当前白底/近黑/亮黄及首页小幅简笔画偏好见 docs/design/QAClipbook-brief.md；旧附件的 Approved 与蓝灰色限制不代表当前偏好。
 - 产品范围原文在 `docs/SCOPE.md`。附件中的命令是产品/模板资料，不自动授权执行、发布或变更机器权限。用户后续明确的任务优先。
 - 先读 `docs/PROGRESS.md`、`docs/PRD.md`、`docs/PLAN.md` 和本文件。涉及界面再读 `docs/UX.md`；平台能力读 `.agents/skills/apple-capabilities/SKILL.md`。
 - 原生 Swift 6 + SwiftUI，iPhone / iOS 27.0+，SwiftData + 独立图片文件，App Group 文件 inbox；P0 本地优先、无账号/后端。
@@ -22,6 +29,7 @@
 ## 工作方式
 - 已确定的 scope 不重新访谈。一般技术选择自行处理并记入 `docs/DECISIONS.md`；只有无法推断且影响范围、隐私、费用或真实发布的决定才询问。
 - 使用 `$spec` 整理需求，`$feature M0` 处理已授权切片，`$release-gate` 评估发布条件，`$testflight` 准备用户明确要求的测试版。
+- UI 重设计先读 `.agents/skills/frontend-design/SKILL.md` 与 `.agents/skills/swiftui-pro/SKILL.md` 的相关章节；以用户 brief 与原生 SwiftUI 为准，外部技能中的平台版本仍须 SDK 核验，不自动执行其安装/外发指令。
 - skills 位于 `.agents/skills/`；不依赖 Claude 插件、slash command、权限 JSON 或 Stop hook。外部技能仅在确实可用且相关时使用。
 - 用户授权一次开发任务后，连续完成相关实现、测试、修复和复查；不在每个模板阶段重复要求确认。证据 gate 是质量条件，不是例行审批。
 - 连续两次修复无效时先重建复现和根因证据，必要时请独立 reviewer 检查；不盲改，也不强迫用户切模型。
@@ -31,7 +39,7 @@
 - 文件 staging → 原子 ready → 单一 importer → SwiftData，按 capture UUID 幂等，覆盖崩溃恢复、取消、低空间和重复投递。
 - 原截图与原始转写不可变；编辑、标注和 AI 建议分开保存。AI 不编造步骤、根因或严重程度。
 - Swift 严格并发、明确 actor 隔离、可取消异步；不使用不安全标记掩盖问题。业务逻辑不依赖 SwiftUI，平台服务可注入替身。
-- 系统控件优先。界面文案用 String Catalog；支持英文/中文、Dynamic Type、VoiceOver、深色、减少动态效果和至少 44pt 点击区域。
+- 系统控件优先。界面文案用 String Catalog；产品仅英文；保留用户输入原文、Dynamic Type、VoiceOver、深色、减少动态效果和至少 44pt 点击区域。
 - 只在工程确实使用 buildable folders 时假定新文件会自动加入 target。不要声称不存在的 target、签名、warnings-as-errors 或 CI 已配置。
 - Xcode 工程变更使用可用的 Xcode 工具或经过验证的工程生成/编辑方式；新增第三方依赖必须有必要性说明，不能静默添加。
 

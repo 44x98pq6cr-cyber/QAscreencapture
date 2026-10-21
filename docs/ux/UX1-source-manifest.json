@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-21",
+  "baseline": "UX1 single current test / explicit home finish",
+  "git_parent": "64e2c852165626d646c73595145ac37e332c6c7d",
+  "note": "Final commit is the PR head containing this manifest. SHA-256 identifies the working tree sources; excludes this manifest itself and build caches. Historical v2/UX0 manifests remain bound to their old Git snapshots.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "ec4cdfc5497051e006bad61650e4804097ac2901e51b3849d08e5acd53697f93",
+      "bytes": 7414
+    },
+    {
+      "path": "README.md",
+      "sha256": "6d955b5f594797469c8f4cc764ae26272815b4c969cb5072231eeb73bc510f8b",
+      "bytes": 2300
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "1de3801ce0a080d592ac6b11765e86d321d43ad3184cafeb7cb3a775838cbcca",
+      "bytes": 6311
+    },
+    {
+      "path": "docs/DESIGN.md",
+      "sha256": "041e29b8ffa0d841d0512300763f6e7d64f7afd23e5419f7fede56ccb2682ea9",
+      "bytes": 10739
+    },
+    {
+      "path": "docs/PLAN.md",
+      "sha256": "ac4084dee3b4b66f5de33f5b98a7c7dbf160ab6bebe9149dc9d9026907dc367e",
+      "bytes": 3315
+    },
+    {
+      "path": "docs/PRD.md",
+      "sha256": "dc2bd1d0951eb55db185c5dbb62dcf10f4e0eb7a740732912713345cba71d26c",
+      "bytes": 3057
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "sha256": "357301af9dcd01e687fc571107915f5a0b3d4fa7ecd681a4fa48d4869ca60d66",
+      "bytes": 4948
+    },
+    {
+      "path": "docs/UX.md",
+      "sha256": "5ae8d24a6611778e205495273cfb4d34bab74b36cd8e78c4cf4f1b637859dafe",
+      "bytes": 11836
+    },
+    {
+      "path": "docs/design/QAClipbook-approval.md",
+      "sha256": "6bb057649a8aa4235a6a6932e311eec10de15f56b4d3753c3924c69b8e0c6fad",
+      "bytes": 3104
+    },
+    {
+      "path": "docs/qa/QAClipbook-v3-source-manifest.json",
+      "sha256": "6f6ad0ef6d3329e478f1c7397eb5cbbd0c902f6c16483429f6731a67260bfd91",
+      "bytes": 12237
+    },
+    {
+      "path": "docs/qa/UX1-execution.md",
+      "sha256": "0a330fb136a64edbc4cf429193a863f98f1c2a47ef8039ac6c45a39f48fc74d5",
+      "bytes": 5407
+    },
+    {
+      "path": "docs/qa/UX1-test-cases.csv",
+      "sha256": "fed2ff73ff9060d19a1ae4e170a014a8650792d3071573a2203f33981e22c65a",
+      "bytes": 9193
+    },
+    {
+      "path": "docs/qa/UX1-test-plan.md",
+      "sha256": "387f81eaaa9f870aa900cc0248006316a3c7915f6851f67c56255cbf537a8fca",
+      "bytes": 4763
+    },
+    {
+      "path": "docs/qa/UX1-user-tasks.md",
+      "sha256": "bee7411aa47e8e45cbbc9144ec7dddf17acb7dcb38d5458ff76ceeb9bbfd1785",
+      "bytes": 3591
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/01-home-after-cancel.png",
+      "sha256": "9732210b40135f184b3bc52ceb514dcc251b17df20dbdfc5126212aa52ab95d3",
+      "bytes": 54433
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/02-finish-options.png",
+      "sha256": "9dfe2b4a10793b1954e54485d2e838b710e5501bf5fcd1f2b90b3dbc032379dc",
+      "bytes": 62534
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/03-history-retained.png",
+      "sha256": "6da0f9bcca2cf8a828e2a391716a4941217ad4aa0330348c63d10ecd31b0c1c5",
+      "bytes": 51856
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/04-cancel-keeps-current.png",
+      "sha256": "aae88b21e6b41fe8588ed4b0ec8a303f5560c028d8d2a51ef3a30c31869a2964",
+      "bytes": 61850
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/05-share-failure.png",
+      "sha256": "a8deada0f998db3d01503e5d64c3857e3166709963afff7bb144986df733a7e1",
+      "bytes": 52131
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/06-stale-export-keeps-current.png",
+      "sha256": "b21f25c3997b1b2bcd3f475d4f48353a70c131c63684aa3fa5fb6248f4749b9d",
+      "bytes": 59893
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/07-narrow-list-actions.png",
+      "sha256": "789ddfe2c0997be6af6d251f2adc481730b7fdc27509014c395fdf7e40c651d0",
+      "bytes": 33355
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/08-narrow-home.png",
+      "sha256": "a55074d2e8aa3a22d8b55705fcf490c396d7e18ad003cf6870e618f39b0d4000",
+      "bytes": 37672
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/browser-ready-for-review.png",
+      "sha256": "9732210b40135f184b3bc52ceb514dcc251b17df20dbdfc5126212aa52ab95d3",
+      "bytes": 54433
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/model-checks.txt",
+      "sha256": "99f0196bac92d09f0f6e715fa54c28f31f78d931032ea0294242c4fc2a9b703f",
+      "bytes": 2988
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/team-tool-tests.txt",
+      "sha256": "18e14aef594574e5b08caf8feaa271d89ec662a9f96964ccd7ab5d3d93cb55fd",
+      "bytes": 1885
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/team-validation.txt",
+      "sha256": "7be244177e25e1f8ef2e2c0c6cd72ba58142cf98264962b9d99722430d0a66a1",
+      "bytes": 78
+    },
+    {
+      "path": "docs/qa/runs/UX1-20261021/ui-build-summary.txt",
+      "sha256": "04087f5362e077e34f6dd542765a80bb2ef4487e19bc11d0167a165e2f34f1a4",
+      "bytes": 1685
+    },
+    {
+      "path": "docs/reviews/UX1-review.md",
+      "sha256": "361574e29a398f121f5c9014248058a9d63b45d75c20adac4b756754cda865a3",
+      "bytes": 11058
+    },
+    {
+      "path": "docs/ux/approval.md",
+      "sha256": "348e44391655a7810ca3fd1ace8d0f2de42bcd308463bbdfac30d540d0380a90",
+      "bytes": 3451
+    },
+    {
+      "path": "docs/ux/decisions.md",
+      "sha256": "c596a697dd2785e055d1bd482e862ef39623e095e006f52a9d14d5cec5b5b3ee",
+      "bytes": 7254
+    },
+    {
+      "path": "docs/ux/flows.md",
+      "sha256": "86b73badd8d752b5a21528bb101e93bf608dbd9255723c482ea269bde3537eec",
+      "bytes": 16099
+    },
+    {
+      "path": "docs/ux/prototype-model.mjs",
+      "sha256": "dd496d8edc29d2b477a8a7447789d6d00f1a824e514ec49e757b08f27e01e3f7",
+      "bytes": 12199
+    },
+    {
+      "path": "docs/ux/prototype.html",
+      "sha256": "f8e7a1b675fa95c460d3ffcf0c1261c2823dfe48ef4e14d7cd84aa7bd4f85898",
+      "bytes": 26673
+    },
+    {
+      "path": "docs/ux/revision-02.md",
+      "sha256": "13903da2651104d36d5f8278244cccf31b62a5c33738e95ee4bb6a36da0d0bf8",
+      "bytes": 2945
+    },
+    {
+      "path": "docs/ux/signoff.md",
+      "sha256": "9450e0b22fb1e8f452b50e9aa367b177a45f026cf22ec7648b82ded55cdc5eac",
+      "bytes": 2621
+    },
+    {
+      "path": "scripts/check-ux-prototype.mjs",
+      "sha256": "7e83de5a957ead9a43c30bcd7212404f82fa45a91db20c579e0982d35c08b89d",
+      "bytes": 17798
+    },
+    {
+      "path": "scripts/tests/test_verification.py",
+      "sha256": "32a094441a6f5329e0a8eabbf4380c96c5d00bf338c9e553d28c840086f061a1",
+      "bytes": 4206
+    }
+  ]
+}

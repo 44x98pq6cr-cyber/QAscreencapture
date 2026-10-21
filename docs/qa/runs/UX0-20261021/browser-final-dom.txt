@@ -1,0 +1,39 @@
+- paragraph:
+  - strong: UX 流程演示 · 内存样例 · 不调用 iOS
+  - text: 无网络、真实图片、麦克风、权限请求或数据发送。所有保存和报告均为内存模拟；刷新即清空。真机、Shortcuts、PDF、系统分享与无障碍运行时均
+  - strong: NOT RUN
+  - text: 。
+- generic: ⌑
+- text: QAClipbook
+- generic: UX 审批原型
+- navigation "正式产品导航":
+  - button "Projects"
+  - button "Sessions"
+  - button "Settings"
+- main:
+  - heading "Quick Capture" [level=1]
+  - paragraph: 没有活动会话时的收件箱。先保留截图，稍后归入会话。
+  - button "导入模拟截图"
+  - button "创建会话"
+  - heading "Needs description" [level=3]
+  - paragraph: Needs description · 待补充描述
+  - generic: 严重度 Unset / Open
+  - button "查看 / 编辑"
+  - text: 移入会话
+  - combobox "移入会话":
+    - option "Session A (已结束)" [selected]
+  - button "确认归入"
+- status
+- complementary:
+  - heading "先验证体验，再开发" [level=2]
+  - paragraph: 这是可点击的流程模型，不是生产 App，也不替代已定视觉稿。
+  - list:
+    - listitem: 创建会话，读完快捷指令设置。
+    - listitem: 模拟截图与听写，再模拟接收保存请求。
+    - listitem: 试一次取消听写、空间不足和重投。
+    - listitem: 编辑、标注并测试返回守卫。
+    - listitem: 结束会话，再编辑和预览报告。
+    - listitem: 取消分享；修改问题后查看旧版本。
+  - generic "审批时重点观察"
+  - button "重置全部样例（不可恢复）"
+  - paragraph: 请只输入虚构内容。所有字段及状态都不持久化；关闭或刷新后无法恢复。

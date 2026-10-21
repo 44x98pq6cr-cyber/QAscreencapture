@@ -1,0 +1,16 @@
+Working directory: DesignPreview
+Command: xcodebuild -project BugNoteUIDemo.xcodeproj -scheme BugNoteUIDemo -destination generic/platform=iOS\ Simulator -derivedDataPath .derivedData build SWIFT_TREAT_WARNINGS_AS_ERRORS=YES GCC_TREAT_WARNINGS_AS_ERRORS=YES
+Full local build.log SHA-256: 3bbf8721997123edd1aadb4feef56627f0fc801dfcd0c7b6bc37c966434e82c6
+
+
+Validate /Users/snowyai/Documents/Codex/Test\ Phase\ App/QAscreencapture/DesignPreview/.derivedData/Build/Products/Debug-iphonesimulator/BugNoteUIDemo.app (in target 'BugNoteUIDemo' from project 'BugNoteUIDemo')
+    cd /Users/snowyai/Documents/Codex/Test\ Phase\ App/QAscreencapture/DesignPreview
+    builtin-validationUtility /Users/snowyai/Documents/Codex/Test\ Phase\ App/QAscreencapture/DesignPreview/.derivedData/Build/Products/Debug-iphonesimulator/BugNoteUIDemo.app -shallow-bundle -infoplist-subpath Info.plist
+
+PruneExplicitPrecompiledModules /Users/snowyai/Documents/Codex/Test Phase App/QAscreencapture/DesignPreview/.derivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/snowyai/Documents/Codex/Test Phase App/QAscreencapture/DesignPreview/.derivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/snowyai/Documents/Codex/Test Phase App/QAscreencapture/DesignPreview/.derivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **

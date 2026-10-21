@@ -1,0 +1,44 @@
+PASS AC-SN-01 home: one current and three named/dated historical projects
+PASS AC-SN-01 history: opening an old project never reactivates it
+PASS AC-SN-02 current: starting another project is blocked
+PASS AC-SN-02 tabs: Captures defaults to all, including multiple projects
+PASS AC-SN-02 filters: capture filter isolates one project; switching tabs resets all
+PASS AC-SN-02 reports: mixed project reports filter without moving data
+PASS AC-SN-03 chooser: open and dismiss does not start capture/project
+PASS AC-SN-03 screenshot: instructions cancellation creates no phantom
+PASS AC-SN-03 screenshot: first successful save creates one default project and preserves originals
+PASS AC-SN-03 failed save: retains draft and creates neither project nor capture
+PASS AC-SN-04 recording: denied preview consent does not record or mutate project
+PASS AC-SN-04 recording: stop is review, not project finish; save retains current
+PASS AC-SN-05 pending recording: finish and navigation require stop/save or keep
+PASS AC-SN-05 unsaved capture: failed save-and-leave remains guarded
+PASS AC-SN-03 duplicate capture UUID: no duplicate or reassignment
+PASS AC-SN-08 editing history: original immutable, current revision isolated
+PASS AC-SN-08 dirty edit: back is guarded; failed save preserves changes
+PASS AC-SN-05 finish: Keep testing changes no content or current project
+PASS AC-SN-05 finish: archives whole project and clears current without deleting capture/report
+PASS AC-SN-05 failed archive: stays current with all content
+PASS AC-SN-05 empty project: export refuses fake empty report; history finish still works
+PASS AC-SN-05 export cancel: finish export retains current and captures
+PASS AC-SN-05 export fail: finish export retains current and captures
+PASS AC-SN-05 export unknown: finish export retains current and captures
+PASS AC-SN-05 generation failure: no fake report, no finish
+PASS AC-SN-05 successful explicit share: archives only the intended current project
+PASS AC-SN-05 standalone export: successful share never finishes current
+PASS AC-SN-05 stale report before share: new capture blocks share and finish
+PASS AC-SN-05 new capture during share: completion rechecks revision and keeps current
+PASS AC-SN-08 snapshots: editing capture leaves earlier report contents intact
+PASS AC-SN-06 tutorial: two progression clicks and supplied 10s completion, no capture
+PASS AC-SN-06 tutorial: one-click skip from either step; replay resets metrics
+PASS AC-SN-02 historical filter never changes target of new capture
+PASS AC-SN-08 new project after archive cannot overwrite prior records
+PASS AC-SN-05 R01 recording stop-and-save precedes finish options
+PASS AC-SN-05 R01 recording save failure retains review draft and current
+PASS AC-SN-06 R02 tutorial replay cannot hide active recording
+PASS AC-SN-06 R02 tutorial replay respects unsaved edit guard
+PASS AC-SN-01 R04 project detail back returns to Projects
+PASS AC-SN-02 R05 explicit start uses one-tap date name without form
+PASS AC-SN-08 rename historical project updates only that project and invalidates its report revision
+PASS AC-SN-01 R08 archive shows finish date and most recent finished first
+
+SnapNarrate UX2 model: 42 passed / 0 failed. All results are model-only; native capture, PDF, permissions, accessibility and real-device UX NOT RUN. Tutorial duration is supplied synthetic time, not observed user behavior.
