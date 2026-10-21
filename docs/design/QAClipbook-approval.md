@@ -25,4 +25,10 @@ iOS generic 静态编译 PASS；图片为 macOS 离屏研究。真机、中文�
 
 上传分支承载 UI 源码、设计资产、预览、技能及许可、设计/UX 文档。根目录 M0 App 的本地实现及其未提交修改不混入此次 UI 上传；M0 的实际历史测试与真机限制仍以本地报告为准。设计工程与 M0 生产切片独立。
 
-当前 demo 的四个展示入口不是正式导航审批。正式 UX 以 Scope 原定 Projects｜Sessions｜Settings 为起点，完整审查入口见 `docs/ux/approval.md`（由本轮团队补齐）。
+当前 demo 的四个展示入口不是正式导航审批。正式 UX 以 Scope 原定 Projects｜Sessions｜Settings 为起点，完整审查入口见 [UX 审批](../ux/approval.md)。
+
+## GitHub 记录
+
+UI 基线提交 `44f41d097564111782ae71a3a3921b5f38e107bb` 已推送到 `codex/qaclipbook-ui-ux-review`，见 [PR #1](https://github.com/44x98pq6cr-cyber/QAscreencapture/pull/1)。PR 尚未合并；完整 UX 材料在同一审查分支追加；本轮模型26项与浏览器8组限定路径已实际通过，72条 P0 实现案例仍 NOT RUN。
+
+真人可用性安排：用户已明确选择“先由我走核心任务，后续再扩展受测者”。真人任务与最终 UX 批准仍待实际执行，不因选择了安排就记 PASS。

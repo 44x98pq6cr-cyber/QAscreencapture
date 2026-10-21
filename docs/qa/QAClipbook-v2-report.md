@@ -28,7 +28,7 @@ UI agent 实际加载 frontend-design 与 swiftui-pro 的设计、无障碍、�
 | VoiceOver、Dynamic Type、Increase Contrast、中文运行时 | NOT RUN | 语义字体与标签仅完成源码设计 |
 | PDF、真实会话／捕获／持久化、AI | NOT IMPLEMENTED（此 demo） | 内存样例；导出按钮明确说明不生成文件 |
 
-根 M0 App 的公开名称与保存动作标题也改为 QAClipbook，静态编译 PASS；内部 Bundle ID／App Group／SwiftData store／Intent 类型不变。此前 31 项自动测试是更名前历史快照，本轮未重启模拟器复跑。见 [M0 报告](M0-report.md)。M0 真机 gate 保持 NOT RUN。
+根 M0 App 的公开名称与保存动作标题也改为 QAClipbook，静态编译 PASS；内部 Bundle ID／App Group／SwiftData store／Intent 类型不变。此前 31 项自动测试是更名前历史快照，本轮未重启模拟器复跑。概况见 [进度](../PROGRESS.md)，详细 M0 报告仅保存在本机，未混入本次上传。M0 真机 gate 保持 NOT RUN。
 
 ## 可复现与交付
 

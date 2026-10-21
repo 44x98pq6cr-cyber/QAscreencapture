@@ -1,26 +1,31 @@
-# BugNote · Codex iOS Team
+# QAClipbook · Codex iOS Team
 
-原生 Swift 6 / SwiftUI / iOS 27+ 的截图与语音 Bug 报告工具。
-本仓库当前交付的是 **Codex 开发团队和工作流程**，还没有 App 源码或 Xcode 工程。
+原生 Swift 6 / SwiftUI / iOS 27+ 的截图与语音 Bug 报告工具，原名 BugNote。
+
+本次仓库交付：Codex 团队、用户认可的 **QAClipbook UI v2** 独立设计工程，以及正式开发前的 UX 审批／测试资料。视觉方向为白、近黑、亮黄及原创简笔画。
+
+根目录 M0 App 的实现与测试存在于本机未提交工作区，**未混入本次 UI／UX 上传**。不能从此 PR 重现该本地 M0 测试；真机 gate 仍 NOT RUN，M1–M5 未开始。独立 UI demo 与 UX 原型使用样例数据，不代表完整功能已实现。
 
 ## 从这里开始
-1. 在 Codex 中打开这个仓库，阅读 [团队与模型说明](docs/TEAM.md)。根目录 `AGENTS.md` 是团队入口。
-2. 在 Mac 上按 [SETUP.md](SETUP.md) 检查 Xcode；云端 Linux 可做文档、代码编辑和团队检查，不能运行 iOS SDK。
-3. 新会话输入：`使用 $feature，开始 BugNote M0。先检查 Xcode/iOS 27 环境，按 docs/PLAN.md 派工，保留所有未运行的真机验证项。`
 
-该提示是下一阶段的使用示例，本次团队搭建没有执行它。
+1. [设计与审批备注](docs/design/QAClipbook-approval.md)：视觉已认可，正式 UX 待批；[当前进度](docs/PROGRESS.md)。
+2. [UI v2](DesignPreview/README.md)：五屏浅深预览和独立 Xcode 工程；打开 `DesignPreview/BugNoteUIDemo.xcodeproj`，scheme `BugNoteUIDemo`。
+3. [UX 审批入口](docs/ux/approval.md)：完整旅程、可点击流程原型、测试矩阵、独立审查与用户审批单。
+4. [团队与职责](docs/TEAM.md)：根 `AGENTS.md` 是团队入口；[PLAN](docs/PLAN.md) 定义里程碑和准入条件。
 
-## 已安装的团队资产
-- 7 个 Codex 自定义角色：需求审查、UX、UI、iOS 实现、测试、代码审查、QA。
-- 6 个项目 skills：`$spec`、`$feature`、`$grilling`、`$apple-capabilities`、`$release-gate`、`$testflight`。
-- [产品原始 scope](docs/SCOPE.md)、[需求索引](docs/PRD.md)、[里程碑计划](docs/PLAN.md)、[M0 真机检查表](docs/qa/M0-device-checklist.md)。
-- 团队静态检查和 Mac 上的 Xcode 验证入口；没有安装第三方 Claude 插件或运行后台模型。
+## 团队资产与验证
+
+- 7 个角色：需求审查、UX、UI、iOS、测试、代码审查、QA，按需委派。
+- 6 个核心 skills：spec、feature、grilling、apple-capabilities、release-gate、testflight。
+- 2 个视觉 skills：frontend-design、swiftui-pro；固定来源和许可见 [brief](docs/design/QAClipbook-brief.md)。
+- [原始 scope](docs/SCOPE.md)、[PRD 索引](docs/PRD.md)、[M0 真机检查表](docs/qa/M0-device-checklist.md)。
 
 ```sh
 python3 scripts/validate-team.py
 python3 -m unittest discover -s scripts/tests -v
-bash scripts/verify.sh --doctor
+node scripts/check-ux-prototype.mjs
 ```
 
-Python 需要 3.11+。最后一条在 Linux 或尚无 Xcode 工程时返回 78，表示前置条件缺失。
-详见 [迁移记录](docs/MIGRATION.md) 和 [实际进度](docs/PROGRESS.md)。
+Python 需要 3.11+。团队／模型检查不证明 iOS 成功。UI 静态编译与 macOS 离屏检查见 [v2 报告](docs/qa/QAClipbook-v2-report.md)；离屏图片不是 iOS 截图。真机、VoiceOver、Dynamic Type、中文运行时等未运行项仍明确保留。
+
+本次使用 review 分支与 PR，不自动合并、发布或上传 TestFlight。
