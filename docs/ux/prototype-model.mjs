@@ -1,143 +1,52 @@
-/* Pure in-memory UX model. No storage, network, iOS or filesystem calls.
-   Classic-script compatible so prototype.html can be opened directly as file://.
-   Node checks import this file for the same model, via globalThis.QAClipbookUX. */
+/* UX1 in-memory model only. No durable inbox/import layers, iOS, storage or PDF.
+   Classic script supports file://; Node assertions execute this identical model. */
 (() => {
   const clone = value => structuredClone(value);
-  const makeState = () => ({screen:'welcome', tab:'projects', projects:[], sessions:[], activeSessionId:null, issues:[], deletedCaptureIds:[], capture:null, editing:null, pending:null, reviewSessionId:null, reports:[], previewId:null, exportSessionId:null, exportConfigs:{}, exportConfig:{cover:true, summary:true, metadata:true, paper:'A4', density:'large', language:'Original'}, notice:'', nextId:1});
-  const dirty = state => !!state.editing && JSON.stringify(state.editing.value)!==JSON.stringify(state.editing.base);
-  const count = (state,id) => state.issues.filter(i=>i.sessionId===id).length;
-  const editable = issue => ({title:issue.title,description:issue.description,severity:issue.severity,status:issue.status,actual:issue.actual,expected:issue.expected,steps:issue.steps,annotations:clone(issue.annotations)});
-  function navigate(s, screen) {
-    if (dirty(s)) {s.pending={kind:'navigate',screen};return;}
-    if (s.capture && !s.capture.saved && !['capture','captureResult'].includes(screen)) {s.pending={kind:'leaveCapture',screen};return;}
-    if(s.capture?.saved&&!['capture','captureResult'].includes(screen))s.capture=null;
-    s.screen=screen; s.editing=null; s.notice='';
-    if (['projects','sessions','settings'].includes(screen)) s.tab=screen;
-  }
-  function transition(state,event) {
-    const s=clone(state);s.notice='';
-    const issue=()=>s.issues.find(i=>i.id===s.editing?.id);
-    switch(event.type) {
+  const defaults = () => ({paper:'A4',language:'Original',metadata:true});
+  const makeState = () => ({screen:'home',tests:[],currentId:null,reviewId:null,issues:[],reports:[],deletedCaptureIds:[],capture:null,editing:null,pending:null,exporting:null,previewId:null,notice:'',nextId:1});
+  const current = s => s.tests.find(t=>t.id===s.currentId);
+  const count = (s,id) => s.issues.filter(i=>i.testId===id).length;
+  const dirty = s => !!s.editing && JSON.stringify(s.editing.value)!==JSON.stringify(s.editing.base);
+  const editable = i => ({title:i.title,description:i.description,severity:i.severity,status:i.status,expected:i.expected,actual:i.actual,steps:i.steps,annotations:clone(i.annotations)});
+  const waiting = s => !!s.capture && !s.capture.saved && !!s.capture.screenshot;
+  function start(s,title,id){if(s.currentId){s.notice='当前测试仍在进行，请先结束。';return;}const t={id:id||`t${s.nextId++}`,title:title?.trim()||`测试 ${s.tests.length+1}`,status:'current',revision:0,reportSequence:0};s.tests.push(t);s.currentId=t.id;s.reviewId=t.id;s.screen='home';}
+  function navigate(s,screen){if(dirty(s)){s.pending={kind:'draft',event:{type:'navigate',screen}};return;}if(s.capture&&!s.capture.saved&&s.capture.screenshot){s.pending={kind:'captureLeave',screen};return;}s.capture=null;s.editing=null;s.screen=screen;}
+  function archive(s,id,revision,fail=false){if(fail){s.screen='home';s.notice='结束保存失败，当前测试保持进行，内容没有清空。请重试。';return;}const t=current(s);if(!t||t.id!==id||t.revision!==revision||waiting(s)||dirty(s)){s.notice='内容已更新或还有未保存内容；当前测试保持进行。请先完成保存，再结束。';s.screen='home';return;}t.status='history';s.currentId=null;s.reviewId=null;s.capture=null;s.editing=null;s.exporting=null;s.screen='home';s.notice='测试已结束，首页已清空。整轮截图、原话、问题与报告均保留在历史。';}
+  function transition(state,event){const s=clone(state);s.notice='';const activeIssue=()=>s.issues.find(i=>i.id===s.editing?.id);
+    switch(event.type){
       case 'navigate':navigate(s,event.screen);break;
-      case 'onboard':s.screen='newSession';break;
-      case 'startSession': {
-        if (!event.project?.trim()) {s.notice='请输入项目名称。';break;}
-        if (s.activeSessionId && !event.confirmReplace) {s.notice='已有活动会话；请明确确认切换。';break;}
-        if (s.activeSessionId) s.sessions.find(i=>i.id===s.activeSessionId).status='paused';
-        let p=s.projects.find(i=>i.name===event.project.trim());
-        if (!p) {p={id:`p${s.nextId++}`,name:event.project.trim()};s.projects.push(p);}
-        const session={id:`s${s.nextId++}`,projectId:p.id,title:event.title?.trim()||'测试会话',build:event.build?.trim()||'',tester:event.tester?.trim()||'',language:event.language||'Original',status:'active',revision:0};
-        s.sessions.push(session);s.activeSessionId=session.id;s.reviewSessionId=session.id;s.screen=event.onboarding?'setup':'session';s.tab='sessions';break;
-      }
-      case 'setupReady':s.screen='projects';s.tab='projects';s.notice='仅完成演示中的阅读确认；真实快捷指令设置与测试 NOT RUN。';break;
-      case 'openSession':s.reviewSessionId=event.id;s.screen='session';s.tab='sessions';break;
-      case 'pause': {
-        const session=s.sessions.find(i=>i.id===event.id);if(session?.status==='active'){session.status='paused';s.activeSessionId=null;}break;
-      }
-      case 'resume': {
-        const session=s.sessions.find(i=>i.id===event.id);if(!session)break;
-        if(s.activeSessionId&&s.activeSessionId!==event.id&&!event.confirmReplace){s.pending={kind:'switchActive',id:event.id};break;}
-        if(s.activeSessionId)s.sessions.find(i=>i.id===s.activeSessionId).status='paused';session.status='active';s.activeSessionId=session.id;break;
-      }
-      case 'finish': {
-        if(!event.confirmed){s.pending={kind:'finish',id:event.id};break;}
-        const session=s.sessions.find(i=>i.id===event.id);if(session){session.status='finished';if(s.activeSessionId===event.id)s.activeSessionId=null;s.screen='session';s.notice='样例会话已结束；问题仍可编辑并重新导出。';}s.pending=null;break;
-      }
-      case 'beginCapture': {
-        if(dirty(s)){s.notice='请先保存或放弃问题编辑。';break;}
-        s.capture={id:event.id||`c${s.nextId++}`,targetSessionId:null,received:false,screenshot:'illustrative-checkout-v1',transcript:'',stage:'screenshot',reachedSave:true,enoughSpace:true,saved:false};s.screen='capture';break;
-      }
-      case 'captureNote':if(s.capture&&!s.capture.saved&&!s.capture.received){s.capture.transcript=event.value;s.capture.stage='note';}break;
-      case 'dictationCanceled':if(s.capture&&!s.capture.saved&&!s.capture.received){s.capture.transcript='';s.capture.reachedSave=event.reachedSave;s.capture.stage=event.reachedSave?'note':'interrupted';s.notice=event.reachedSave?'听写取消；若保存动作可执行，可保存截图并标记 Needs description。':'系统中断且保存动作未执行：尚未保存。请从系统截图保留位置通过 Share / Import 重新导入；此原型不证明截图仍在设备中。';}break;
-      case 'receiveCapture': {
-        const c=s.capture;if(!c||c.received)break;
-        if(!c.reachedSave){s.notice='系统已中断，QAClipbook 没有收到保存请求。';break;}
-        const existing=s.issues.find(i=>i.captureId===c.id);c.received=true;c.targetSessionId=existing?existing.sessionId:s.activeSessionId;c.stage='received';s.notice='首接收时已冻结样例路由；后续切换会话不改动本次请求。';break;
-      }
+      case 'startTest':if(dirty(s)||s.capture&&!s.capture.saved){s.notice='请先处理未保存内容。';break;}start(s,event.title);break;
+      case 'openHistory':{if(dirty(s)){s.pending={kind:'draft',event};break;}if(s.capture&&!s.capture.saved&&s.capture.screenshot){s.notice='请先保存或取消当前截图。';break;}const t=s.tests.find(t=>t.id===event.id&&t.status==='history');if(t){s.capture=null;s.reviewId=t.id;s.editing=null;s.screen='historyDetail';}break;}
+      case 'beginCapture':if(dirty(s)){s.pending={kind:'draft',event};break;}if(s.capture&&!s.capture.saved&&s.capture.screenshot){s.notice='先完成或取消当前截图，避免覆盖。';break;}s.capture={id:event.id||`c${s.nextId++}`,screenshot:null,transcript:'',received:false,targetId:null,saved:false,enoughSpace:true,reachedSave:true,stage:'select'};s.screen='capture';break;
+      case 'selectScreenshot':if(s.capture&&!s.capture.received){s.capture.screenshot=event.image||'checkout-sample-v1';s.capture.stage='note';}break;
+      case 'captureNote':if(s.capture&&!s.capture.received)s.capture.transcript=event.value;break;
+      case 'captureCancel':navigate(s,'home');break;
+      case 'dictationCanceled':if(s.capture&&!s.capture.received){s.capture.transcript='';s.capture.reachedSave=event.reachedSave;s.capture.stage=event.reachedSave?'note':'interrupted';s.notice=event.reachedSave?'描述已取消。仍可只保存截图，稍后补充。':'系统已中断保存动作，尚未保存。请核对系统截图副本，再重新导入；真实保图 NOT RUN。';}break;
+      case 'recoverImport':if(s.capture){s.capture.id=`c${s.nextId++}`;s.capture.received=false;s.capture.saved=false;s.capture.targetId=null;s.capture.reachedSave=true;s.capture.stage='note';s.screen='capture';s.notice='模拟重新取得截图副本；不证明设备真实保图。';}break;
+      case 'receiveCapture':{const c=s.capture;if(!c||c.received||!c.screenshot)break;if(!c.reachedSave){s.notice='保存动作未执行，不能报告成功。';break;}const old=s.issues.find(i=>i.captureId===c.id);c.received=true;c.newTest=!old&&!s.currentId;c.targetId=old?old.testId:s.currentId||`t${s.nextId++}`;c.stage='received';s.screen='capture';break;}
       case 'storage':if(s.capture)s.capture.enoughSpace=event.enough;break;
-      case 'saveCapture': {
-        const c=s.capture;if(!c)break;
-        if(!c.reachedSave){s.notice='未到达保存动作；不能显示保存成功。请走 Share / Import 恢复路径。';break;}
-        if(!c.received){s.notice='QAClipbook 尚未收到保存请求；不能显示保存成功。';break;}
-        if(s.deletedCaptureIds.includes(c.id)){s.notice='该捕获 ID 对应的问题已删除；重投不会恢复它。当前输入仍留在内存，需要核对后作为新捕获导入。';c.stage='conflict';break;}
-        const old=s.issues.find(i=>i.captureId===c.id);
-        if(old){
-          if(old.originalImage!==c.screenshot||old.originalTranscript!==c.transcript){c.saved=false;c.stage='conflict';s.notice='捕获 ID 冲突：内容不同，未覆盖原问题，也未显示成功。旧样例和当前输入均保留在内存，请核对后作为新捕获导入。';break;}
-          c.saved=true;s.screen='captureResult';s.notice='同一 UUID 与相同原图/原话：复用原目标的问题，数量未增加。';break;
-        }
-        if(!c.enoughSpace){s.notice='空间不足：未保存。保留当前样例输入，清理空间后重试；实际 iOS 恢复 NOT RUN。';break;}
-        const target=s.sessions.find(i=>i.id===c.targetSessionId);
-        const i={id:`i${s.nextId++}`,captureId:c.id,sessionId:c.targetSessionId,originalImage:c.screenshot,originalTranscript:c.transcript,title:c.transcript?c.transcript.slice(0,72):'Needs description',description:c.transcript,severity:'Unset',status:'Open',actual:'',expected:'',steps:'',annotations:[],revision:1};
-        s.issues.push(i);if(target)target.revision++;c.saved=true;s.screen='captureResult';s.notice='已加入内存样例；刷新即丢失，不代表已在设备持久保存。';break;
-      }
-      case 'endCapture':s.reviewSessionId=s.capture?.targetSessionId;s.capture=null;s.screen=s.reviewSessionId?'session':'quick';break;
-      case 'recoverImport': {
-        if(!s.capture)break;s.capture.reachedSave=true;s.capture.stage='note';s.capture.id=`c${s.nextId++}`;s.capture.saved=false;s.capture.received=false;s.capture.targetSessionId=null;s.screen='capture';s.notice='模拟重新取得截图；实际 Share / Import 和原图可用性 NOT RUN。';break;
-      }
-      case 'openIssue': {
-        if(dirty(s)){s.pending={kind:'openIssue',id:event.id};break;}
-        const i=s.issues.find(i=>i.id===event.id);if(!i)break;s.editing={id:i.id,value:editable(i),base:editable(i),saveFails:false};s.screen='issue';break;
-      }
+      case 'saveCapture':{if(!s.capture?.received){const n=transition(s,{type:'receiveCapture'});if(!n.capture?.received)return n;return transition(n,event);}const c=s.capture;if(!c.screenshot||!c.reachedSave){s.notice='尚未取得截图或保存请求，未保存。';break;}const old=s.issues.find(i=>i.captureId===c.id);if(s.deletedCaptureIds.includes(c.id)||old&&(old.originalImage!==c.screenshot||old.originalTranscript!==c.transcript)){c.saved=false;c.stage='conflict';s.notice='相同捕获编号的内容冲突，未覆盖原件。核对后可作为新截图导入。';break;}if(old){c.saved=true;s.screen='captureResult';s.notice='已存在相同截图与原话，未重复添加。';break;}if(!c.enoughSpace){s.notice='空间不足，尚未保存。当前输入保留；清理空间后重试。';break;}if(c.newTest&&!s.currentId)start(s,undefined,c.targetId);if(c.targetId!==s.currentId){s.notice='原测试已结束，未写入历史。保留输入，请核对后重新导入当前测试。';break;}s.issues.push({id:`i${s.nextId++}`,captureId:c.id,testId:c.targetId,originalImage:c.screenshot,originalTranscript:c.transcript,title:c.transcript?c.transcript.slice(0,72):'待补充描述',description:c.transcript,severity:'Unset',status:'Open',expected:'',actual:'',steps:'',annotations:[],revision:1});current(s).revision++;c.saved=true;s.screen='captureResult';s.notice='已加入内存样例；真实设备持久保存 NOT RUN。';break;}
+      case 'endCapture':if(s.capture&&!s.capture.saved){navigate(s,'home');break;}s.capture=null;s.editing=null;s.screen='home';break;
+      case 'finish':if(!current(s))break;if(dirty(s)){s.pending={kind:'draft',event};break;}if(s.capture&&!s.capture.saved&&s.capture.screenshot){s.notice='有一张截图尚未保存。请先保存或明确放弃它，再结束测试。';s.screen='capture';break;}s.capture=null;s.pending={kind:'finish',id:s.currentId};break;
+      case 'finishChoice':{if(s.pending?.kind!=='finish')break;const id=s.pending.id;s.pending=null;if(event.choice==='keep')break;if(event.choice==='history'){archive(s,id,current(s)?.revision,event.fail);break;}if(event.choice==='export')return transition(s,{type:'export',id,finish:true});break;}
+      case 'openIssue':{if(dirty(s)){s.pending={kind:'draft',event};break;}if(s.capture&&!s.capture.saved&&s.capture.screenshot){s.notice='请先保存或取消当前截图。';break;}const i=s.issues.find(i=>i.id===event.id);if(i){s.capture=null;s.reviewId=i.testId;s.editing={id:i.id,base:editable(i),value:editable(i),saveFails:false};s.screen='issue';}break;}
       case 'edit':if(s.editing&&Object.hasOwn(s.editing.value,event.field))s.editing.value[event.field]=event.value;break;
-      case 'annotate':if(s.editing)s.editing.value.annotations.push({kind:'circle',x:0.7,y:0.8});break;
+      case 'annotate':if(s.editing)s.editing.value.annotations.push({kind:'circle',x:.7,y:.8});break;
       case 'undoAnnotation':if(s.editing)s.editing.value.annotations.pop();break;
-      case 'resetAnnotations':if(s.editing)s.editing.value.annotations=[];break;
       case 'editSaveFailure':if(s.editing)s.editing.saveFails=event.fail;break;
-      case 'saveIssue': {
-        const i=issue();if(!i)break;if(!dirty(s)){s.notice='没有未保存修改。';break;}if(s.editing.saveFails){s.notice='模拟保存失败：空间不足。留在原页并保留未保存文字与标注，清理空间后重试。';break;}Object.assign(i,clone(s.editing.value));i.revision++;const se=s.sessions.find(x=>x.id===i.sessionId);if(se)se.revision++;s.editing.base=editable(i);s.notice='样例修改已保存到本页内存；原图与原始转写未修改。';break;
-      }
-      case 'deleteIssue': {
-        const i=s.issues.find(i=>i.id===event.id);if(!i)break;
-        if(dirty(s)){s.pending={kind:'deleteIssueDraft',id:event.id};break;}
-        s.pending={kind:'deleteIssue',id:i.id,reportCount:s.reports.filter(r=>r.issueSnapshot.some(x=>x.id===i.id)).length};break;
-      }
-      case 'deleteIssueConfirmed': {
-        const i=s.issues.find(i=>i.id===event.id);if(!i)break;
-        s.deletedCaptureIds.push(i.captureId);s.reports=s.reports.filter(r=>!r.issueSnapshot.some(x=>x.id===i.id));s.issues=s.issues.filter(x=>x.id!==i.id);
-        const session=s.sessions.find(x=>x.id===i.sessionId);if(session)session.revision++;
-        s.pending=null;s.editing=null;s.previewId=null;s.reviewSessionId=i.sessionId;s.screen=i.sessionId?'session':'quick';
-        s.notice='样例问题、原件引用、编辑和包含它的本地报告快照已移除。其他问题保留；外部副本无法撤回。此原型没有删除真实文件。';break;
-      }
-      case 'assignQuick': {
-        const i=s.issues.find(x=>x.id===event.id),se=s.sessions.find(x=>x.id===event.sessionId);
-        if(i&&i.sessionId===null&&se){i.sessionId=se.id;i.revision++;se.revision++;s.notice='样例已归入所选会话；原始内容保留。';}break;
-      }
-      case 'export': {
-        if(dirty(s)){s.notice='先保存或放弃编辑，避免导出未保存内容。';break;}
-        if(!count(s,s.reviewSessionId)){s.notice='会话还没有问题；先添加截图，再生成报告。';break;}
-        if(s.exportSessionId!==s.reviewSessionId){s.exportConfig=clone(s.exportConfigs[s.reviewSessionId]||{cover:true,summary:true,metadata:true,paper:'A4',density:'large',language:s.sessions.find(i=>i.id===s.reviewSessionId)?.language||'Original'});s.exportSessionId=s.reviewSessionId;}
-        s.screen='export';break;
-      }
-      case 'exportConfig':if(Object.hasOwn(s.exportConfig,event.field)){s.exportConfig[event.field]=event.value;s.exportConfigs[s.reviewSessionId]=clone(s.exportConfig);}break;
-      case 'generate': {
-        if(event.fail){s.notice='模拟生成失败：没有创建新版本。请释放空间后重试；历史版本仍保留。';break;}
-        const session=s.sessions.find(i=>i.id===s.reviewSessionId);if(!session||!count(s,session.id)){s.notice='没有可导出的问题。';break;}
-        session.reportSequence=(session.reportSequence||0)+1;
-        const report={id:`r${s.nextId++}`,sessionId:session.id,revision:session.revision,version:session.reportSequence,config:clone(s.exportConfig),issueSnapshot:clone(s.issues.filter(i=>i.sessionId===session.id))};
-        s.reports.push(report);s.previewId=report.id;s.screen='preview';s.notice='报告内容快照演示；没有生成真实 PDF 文件。';break;
-      }
-      case 'viewReport':{const r=s.reports.find(r=>r.id===event.id);if(r){s.previewId=event.id;s.reviewSessionId=r.sessionId;s.screen='preview';}break;}
-      case 'share': {const r=s.reports.find(r=>r.id===s.previewId);if(!r)break;if(r.revision!==s.sessions.find(i=>i.id===r.sessionId)?.revision){s.pending={kind:'staleShare'};break;}s.screen='share';break;}
-      case 'shareOld':s.pending=null;s.screen='share';break;
-      case 'shareCancel':s.screen='preview';s.notice='已取消模拟分享；此样例报告版本仍保留于内存，没有发送任何数据。';break;
-      case 'resolve': {
-        const p=s.pending;if(!p)break;
-        if(event.choice==='stay'){s.pending=null;break;}
-        if(event.choice==='save'&&['navigate','openIssue','deleteIssueDraft'].includes(p.kind)){const next=transition(s,{type:'saveIssue'});if(dirty(next)){next.pending=null;return next;}next.pending=p;return transition(next,{type:'resolve',choice:'discard'});}
-        if(p.kind==='switchActive'){s.pending=null;return transition(s,{type:'resume',id:p.id,confirmReplace:true});}
-        if(p.kind==='deleteIssue'){s.pending=null;return transition(s,{type:'deleteIssueConfirmed',id:p.id});}
-        if(p.kind==='staleShare'){s.pending=null;if(event.choice==='regenerate')return transition(s,{type:'export'});if(event.choice==='shareOld')s.screen='share';break;}
-        if(p.kind==='finish'){s.pending=null;return transition(s,{type:'finish',id:p.id,confirmed:true});}
-        if(p.kind==='leaveCapture'&&event.choice==='save'){let next=s;if(!next.capture?.reachedSave){next.pending=null;next.notice='系统没有到达保存动作；请先核对可用副本或重新截图，不能显示保图成功。';return next;}if(!next.capture.received)next=transition(next,{type:'receiveCapture'});next=transition(next,{type:'saveCapture'});if(!next.capture?.saved){next.pending=null;return next;}next.pending=null;navigate(next,p.screen);return next;}
-        if(p.kind==='leaveCapture'){s.capture=null;s.pending=null;navigate(s,p.screen);break;}
-        s.editing=null;s.pending=null;
-        if(p.kind==='deleteIssueDraft')return transition(s,{type:'deleteIssue',id:p.id});
-        if(p.kind==='openIssue')return transition(s,{type:'openIssue',id:p.id});
-        navigate(s,p.screen);break;
-      }
-      default: throw new Error(`Unknown UX event: ${event.type}`);
-    }
-    return s;
+      case 'saveIssue':{const i=activeIssue();if(!i||!dirty(s))break;if(s.editing.saveFails){s.notice='保存失败，未保存文字和标注仍留在本页。请清理空间后重试。';break;}Object.assign(i,clone(s.editing.value));i.revision++;s.tests.find(t=>t.id===i.testId).revision++;s.editing.base=editable(i);s.notice='修改已保存在内存样例；原图与原话保持不变。';break;}
+      case 'deleteIssue':{if(dirty(s)){s.pending={kind:'draft',event};break;}const i=s.issues.find(i=>i.id===event.id);if(i)s.pending={kind:'delete',id:i.id,reportCount:s.reports.filter(r=>r.issueSnapshot.some(x=>x.id===i.id)).length};break;}
+      case 'export':{if(dirty(s)){s.pending={kind:'draft',event};break;}if(waiting(s)){s.notice='先完成尚未保存的截图，再导出。';break;}const id=event.id||s.reviewId||s.currentId;if(!count(s,id)){s.notice='还没有问题可导出。可以继续捕获，或结束并存入历史。';s.screen='home';break;}s.exporting={id,finish:!!event.finish,config:defaults()};s.capture=null;s.editing=null;s.screen='export';break;}
+      case 'exportConfig':if(s.exporting&&Object.hasOwn(s.exporting.config,event.field))s.exporting.config[event.field]=event.value;break;
+      case 'generate':{const ex=s.exporting;if(!ex)break;if(event.fail){s.notice='生成失败，没有创建报告，测试状态未改变。可重试或返回首页。';break;}if(waiting(s)||dirty(s)){s.notice='有未保存内容，请先处理后再生成报告。';break;}const t=s.tests.find(t=>t.id===ex.id);if(!t||!count(s,t.id))break;t.reportSequence++;const r={id:`r${s.nextId++}`,testId:t.id,revision:t.revision,version:t.reportSequence,config:clone(ex.config),issueSnapshot:clone(s.issues.filter(i=>i.testId===t.id))};s.reports.push(r);s.previewId=r.id;s.screen='preview';s.notice='报告快照演示，没有生成真实 PDF。';break;}
+      case 'viewReport':{if(dirty(s)||waiting(s)){s.notice='先处理未保存内容，再查看报告。';break;}const r=s.reports.find(r=>r.id===event.id);if(r){s.exporting={id:r.testId,finish:false,config:clone(r.config)};s.previewId=r.id;s.screen='preview';}break;}
+      case 'share':{const r=s.reports.find(r=>r.id===s.previewId);if(!r)break;const t=s.tests.find(t=>t.id===r.testId);if(r.revision!==t.revision){s.notice='测试内容已更新，此报告是旧版本。请重新生成最新报告，或返回首页结束并存入历史。';break;}if(waiting(s)||dirty(s)){s.notice='有未保存内容，请先处理。';break;}s.screen='share';break;}
+      case 'shareCancel':s.screen=s.exporting?.finish?'home':'preview';s.notice='分享已取消，测试状态未改变。报告样例仍保留，可重试或继续测试。';break;
+      case 'shareFailure':s.screen='preview';s.notice='分享失败，测试状态未改变。请重试或返回首页。';break;
+      case 'shareComplete':{if(s.screen!=='share')break;const r=s.reports.find(r=>r.id===s.previewId);if(!r)break;if(s.exporting?.finish)archive(s,r.testId,r.revision,event.fail);else{s.screen='preview';s.notice='仅模拟分享完成；没有发送数据，当前测试状态不变。';}break;}
+      case 'resolve':{const p=s.pending;if(!p)break;if(event.choice==='stay'){s.pending=null;break;}if(p.kind==='draft'){if(event.choice==='save'){const n=transition(s,{type:'saveIssue'});if(dirty(n)){n.pending=null;return n;}n.pending=null;return transition(n,p.event);}s.editing=null;s.pending=null;return transition(s,p.event);}if(p.kind==='captureLeave'){if(event.choice==='save'){const n=transition(s,{type:'saveCapture'});n.pending=null;if(n.capture?.saved){n.capture=null;n.screen=p.screen;}return n;}s.pending={kind:'discardCapture',screen:p.screen};break;}if(p.kind==='discardCapture'){s.capture=null;s.pending=null;s.screen=p.screen;s.notice='此次未保存的样例截图与描述已放弃；当前测试及已保存问题保留。';break;}if(p.kind==='delete'){const i=s.issues.find(i=>i.id===p.id);if(i){s.deletedCaptureIds.push(i.captureId);s.reports=s.reports.filter(r=>!r.issueSnapshot.some(x=>x.id===i.id));s.issues=s.issues.filter(x=>x.id!==i.id);s.tests.find(t=>t.id===i.testId).revision++;s.screen=i.testId===s.currentId?'home':'historyDetail';s.reviewId=i.testId;s.editing=null;s.previewId=null;s.notice='问题及包含它的本地报告样例已删除，外部副本无法撤回。';}s.pending=null;}break;}
+      default:throw new Error(`Unknown UX event: ${event.type}`);
+    }return s;
   }
-  globalThis.QAClipbookUX={makeState,transition,dirty,count};
+  globalThis.QAClipbookUX={makeState,transition,dirty,count,current,waiting};
 })();

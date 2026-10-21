@@ -1,0 +1,20 @@
+test_all_skipped_is_not_success (test_verification.ResultEvidenceTests.test_all_skipped_is_not_success) ... ok
+test_expected_failure_is_reported_separately (test_verification.ResultEvidenceTests.test_expected_failure_is_reported_separately) ... ok
+test_failed_xcode_preserves_exit_code_and_ignores_old_evidence (test_verification.ResultEvidenceTests.test_failed_xcode_preserves_exit_code_and_ignores_old_evidence) ... Xcode verification: --quick; evidence: /var/folders/m_/dbfprfj95vdbg98296gvfm380000gr/T/tmpich5qn_9/.verify/20261021T081437Z-605ouokh
+ok
+test_failure_not_hidden_by_passed_count (test_verification.ResultEvidenceTests.test_failure_not_hidden_by_passed_count) ... ok
+test_invalid_cli_mode (test_verification.ResultEvidenceTests.test_invalid_cli_mode) ... usage: scripts/verify.sh [--doctor|--quick|--ui|--all|--device]
+ok
+test_linux_reports_blocker (test_verification.ResultEvidenceTests.test_linux_reports_blocker) ... ok
+test_missing_exact_runtime_is_blocked (test_verification.ResultEvidenceTests.test_missing_exact_runtime_is_blocked) ... ok
+test_missing_unknown_or_negative_counts_rejected (test_verification.ResultEvidenceTests.test_missing_unknown_or_negative_counts_rejected) ... ok
+test_partial_skip_requires_review (test_verification.ResultEvidenceTests.test_partial_skip_requires_review) ... ok
+test_positive_completed_run (test_verification.ResultEvidenceTests.test_positive_completed_run) ... ok
+test_runner_failed_overrides_counts (test_verification.ResultEvidenceTests.test_runner_failed_overrides_counts) ... ok
+test_zero_test_run_is_not_success (test_verification.ResultEvidenceTests.test_zero_test_run_is_not_success) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.005s
+
+OK
+FAIL: stage=xcodebuild; evidence=/var/folders/m_/dbfprfj95vdbg98296gvfm380000gr/T/tmpich5qn_9/.verify/20261021T081437Z-605ouokh

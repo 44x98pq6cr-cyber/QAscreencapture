@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "Outputs" / "qa-clipbook-v2"
+OUT = ROOT / "Outputs" / "qa-clipbook-v3"
 BUILD = ROOT / ".build" / "render"
 BUILD.mkdir(parents=True, exist_ok=True)
 sources = sorted(

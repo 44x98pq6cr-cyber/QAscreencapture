@@ -1,0 +1,19 @@
+Command: xcodebuild -project BugNoteUIDemo.xcodeproj -scheme BugNoteUIDemo -destination generic/platform=iOS\ Simulator -derivedDataPath .derivedData build SWIFT_TREAT_WARNINGS_AS_ERRORS=YES GCC_TREAT_WARNINGS_AS_ERRORS=YES
+Working directory: DesignPreview
+Full local build.log SHA256: e3fcf89f505cb0f29154a015bfa9db267eafca437ea8cc4aa07a470c118998f7
+
+    Signing Identity:     "Sign to Run Locally"
+
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/snowyai/Documents/Codex/Test\ Phase\ App/QAscreencapture/DesignPreview/.derivedData/Build/Products/Debug-iphonesimulator/BugNoteUIDemo.app
+
+Validate /Users/snowyai/Documents/Codex/Test\ Phase\ App/QAscreencapture/DesignPreview/.derivedData/Build/Products/Debug-iphonesimulator/BugNoteUIDemo.app (in target 'BugNoteUIDemo' from project 'BugNoteUIDemo')
+    cd /Users/snowyai/Documents/Codex/Test\ Phase\ App/QAscreencapture/DesignPreview
+    builtin-validationUtility /Users/snowyai/Documents/Codex/Test\ Phase\ App/QAscreencapture/DesignPreview/.derivedData/Build/Products/Debug-iphonesimulator/BugNoteUIDemo.app -shallow-bundle -infoplist-subpath Info.plist
+
+PruneExplicitPrecompiledModules /Users/snowyai/Documents/Codex/Test Phase App/QAscreencapture/DesignPreview/.derivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/snowyai/Documents/Codex/Test Phase App/QAscreencapture/DesignPreview/.derivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/snowyai/Documents/Codex/Test Phase App/QAscreencapture/DesignPreview/.derivedData/SDKExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **

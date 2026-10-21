@@ -35,12 +35,13 @@ struct BNSecondaryButton: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Label(LocalizedStringKey(title), systemImage: symbol).font(.subheadline.bold())
+            Label(LocalizedStringKey(title), systemImage: symbol).font(.headline)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, BNSpace.md).padding(.vertical, BNSpace.sm)
                 .frame(maxWidth: .infinity, minHeight: 48)
                 .foregroundStyle(BNColor.text)
-                .overlay(RoundedRectangle(cornerRadius: BNRadius.button).strokeBorder(BNColor.border, lineWidth: 1))
+                .background(BNColor.background, in: RoundedRectangle(cornerRadius: BNRadius.button))
+                .overlay(RoundedRectangle(cornerRadius: BNRadius.button).strokeBorder(BNColor.text, lineWidth: 1.5))
         }.buttonStyle(.plain)
     }
 }
@@ -53,7 +54,10 @@ struct BNIconButton: View {
         Button(action: action) {
             Label(LocalizedStringKey(label), systemImage: systemName).labelStyle(.iconOnly)
                 .font(.title3).foregroundStyle(BNColor.text)
-                .frame(width: 44, height: 44).contentShape(Rectangle())
+                .frame(width: 48, height: 48)
+                .background(BNColor.background, in: RoundedRectangle(cornerRadius: BNRadius.small))
+                .overlay(RoundedRectangle(cornerRadius: BNRadius.small).strokeBorder(BNColor.text, lineWidth: 1.5))
+                .contentShape(Rectangle())
         }.buttonStyle(.plain)
     }
 }
@@ -69,8 +73,10 @@ struct BNSectionHeading: View {
             Spacer(minLength: 8)
             if let actionTitle, let action {
                 Button(action: action) {
-                    Text(LocalizedStringKey(actionTitle)).font(.subheadline)
-                        .foregroundStyle(BNColor.text).underline().bnTapTarget()
+                    Text(LocalizedStringKey(actionTitle)).font(.subheadline.bold())
+                        .foregroundStyle(BNColor.text).padding(.horizontal, BNSpace.sm)
+                        .frame(minHeight: 48)
+                        .overlay(RoundedRectangle(cornerRadius: BNRadius.small).strokeBorder(BNColor.text, lineWidth: 1.5))
                 }.buttonStyle(.plain)
             }
         }

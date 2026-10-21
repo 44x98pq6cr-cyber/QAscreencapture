@@ -1,11 +1,16 @@
 import SwiftUI
 
 struct BNSettingsScreen: View {
+    @Environment(\.dismiss) private var dismiss
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: BNSpace.xxl) {
-                Text("Settings").font(.largeTitle.bold()).foregroundStyle(BNColor.text)
-                    .accessibilityAddTraits(.isHeader)
+                HStack {
+                    BNIconButton(systemName: "chevron.left", label: "Back") { dismiss() }
+                    Text("Settings").font(.largeTitle.bold()).foregroundStyle(BNColor.text)
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: 0)
+                }
                 HStack(spacing: BNSpace.md) {
                     BNBrandMark(width: 52)
                     VStack(alignment: .leading, spacing: BNSpace.xs) {
@@ -40,5 +45,8 @@ struct BNSettingsScreen: View {
             }
             .padding(BNSpace.xl).frame(maxWidth: 640).frame(maxWidth: .infinity)
         }.background(BNColor.background)
+#if os(iOS)
+        .toolbar(.hidden, for: .navigationBar)
+#endif
     }
 }

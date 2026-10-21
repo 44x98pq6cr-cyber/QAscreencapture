@@ -32,7 +32,7 @@ struct BugNoteDesignRenderer {
         for dark in [false, true] {
             NSApplication.shared.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
             let theme = dark ? "dark" : "light"
-            for screen in ["home", "issues", "detail", "report", "settings"] {
+            for screen in ["home", "finish", "history", "detail", "report", "settings"] {
                 let view = DesignCanvas(screen: screen)
                     .environmentObject(store)
                     .environment(\.colorScheme, dark ? .dark : .light)
@@ -47,6 +47,11 @@ struct BugNoteDesignRenderer {
         try render(DesignCanvas(screen: "home").environmentObject(store).environment(\.colorScheme, .light)
             .frame(width: 320, height: 740), width: 320, height: 740,
             to: output.appendingPathComponent("home-compact.png"))
+        let finishedStore = BNDemoStore()
+        _ = finishedStore.finishTest()
+        try render(DesignCanvas(screen: "home").environmentObject(finishedStore).environment(\.colorScheme, .light)
+            .frame(width: 393, height: 852), width: 393, height: 852,
+            to: output.appendingPathComponent("home-finished-light.png"))
     }
 
     @MainActor
@@ -90,12 +95,12 @@ struct BugNoteDesignRenderer {
         let text = dark ? NSColor.white : NSColor(srgbRed: 0.09, green: 0.09, blue: 0.075, alpha: 1)
         bg.setFill()
         NSRect(x: 0, y: 0, width: 1299, height: 1030).fill()
-        ("QAClipbook / White, black & yellow" as NSString).draw(at: NSPoint(x: 36, y: 962),
+        ("QAClipbook / One current test" as NSString).draw(at: NSPoint(x: 36, y: 962),
             withAttributes: [.font: NSFont.systemFont(ofSize: 28, weight: .bold), .foregroundColor: text])
         ("macOS SwiftUI offscreen study · Sample data · Not iOS device screenshots" as NSString)
             .draw(at: NSPoint(x: 36, y: 932), withAttributes: [.font: NSFont.systemFont(ofSize: 13),
                 .foregroundColor: text.withAlphaComponent(0.7)])
-        for (index, entry) in [("home", "01 / SESSION"), ("detail", "02 / ISSUE"), ("report", "03 / REPORT")].enumerated() {
+        for (index, entry) in [("home", "01 / HOME"), ("finish", "02 / FINISH"), ("history", "03 / HISTORY")].enumerated() {
             let x = CGFloat(36 + index * 417)
             (entry.1 as NSString).draw(at: NSPoint(x: x, y: 896),
                 withAttributes: [.font: NSFont.systemFont(ofSize: 11, weight: .semibold),
@@ -111,22 +116,13 @@ struct BugNoteDesignRenderer {
               let png = bitmap.representation(using: .png, properties: [:]) else {
             throw CocoaError(.fileWriteUnknown)
         }
-        try png.write(to: output.appendingPathComponent("QAClipbook-v2-\(theme).png"))
+        try png.write(to: output.appendingPathComponent("QAClipbook-v3-\(theme).png"))
     }
 }
 
 private struct DesignCanvas: View {
     let screen: String
     @EnvironmentObject private var store: BNDemoStore
-
-    private var tab: BNTab {
-        switch screen {
-        case "issues", "detail": .issues
-        case "report": .reports
-        case "settings": .settings
-        default: .home
-        }
-    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -144,20 +140,21 @@ private struct DesignCanvas: View {
             .fixedSize(horizontal: false, vertical: true)
             .background(BNColor.background)
             .zIndex(2)
-            Group {
+            NavigationStack {
+              Group {
                 switch screen {
-                case "issues": BNIssuesScreen(onIssueTap: { _ in })
+                case "finish": BNFinishTestSheet()
+                case "history": BNHistoryScreen()
                 case "detail": BNIssueDetailScreen(issue: store.issues[0])
                 case "report": BNReportsScreen()
                 case "settings": BNSettingsScreen()
                 default: BNHomeScreen(onIssueTap: { _ in }, onNewSession: {}, onSeeAll: {})
                 }
+              }
+              .toolbar(.hidden)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .clipped()
-            if screen != "detail" {
-                BNBottomNavigation(selection: .constant(tab))
-            }
             Capsule()
                 .fill(BNColor.text)
                 .frame(width: 128, height: 5)

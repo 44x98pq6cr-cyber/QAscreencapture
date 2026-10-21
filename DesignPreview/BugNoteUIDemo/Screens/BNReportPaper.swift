@@ -4,6 +4,8 @@ struct BNReportPaper: View {
     @EnvironmentObject private var store: BNDemoStore
     let includeTranscripts: Bool
     let includeEnvironment: Bool
+    var test: BNDemoTest? = nil
+    private var content: BNDemoTest { test ?? store.snapshot() }
     var body: some View {
         VStack(alignment: .leading, spacing: BNSpace.lg) {
             HStack(spacing: BNSpace.xs) {
@@ -14,16 +16,15 @@ struct BNReportPaper: View {
             }
             BNDivider()
             VStack(alignment: .leading, spacing: BNSpace.xs) {
-                Text(store.projectName).font(.title.bold())
-                Text(store.activeSessionName).font(.subheadline)
-                Text("\(store.issues.count) captured issues").font(.footnote).foregroundStyle(BNColor.secondary)
+                Text(content.name).font(.title.bold())
+                Text("\(content.issues.count) captured issues").font(.footnote).foregroundStyle(BNColor.secondary)
             }
             if includeEnvironment {
                 Text("v2.3.0 (452) · iOS 27 · Example iPhone")
                     .font(.footnote).foregroundStyle(BNColor.secondary)
             }
             BNDivider()
-            if let first = store.issues.first {
+            if let first = content.issues.first {
                 VStack(alignment: .leading, spacing: BNSpace.sm) {
                     BNSeverityBadge(severity: first.severity)
                     Text(first.title).font(.headline)

@@ -10,7 +10,8 @@
 - M1–M5：NOT STARTED。
 - UI 草稿精修：用户另行授权的独立 DesignPreview 五屏已落地，见 [设计验证](qa/UI-refinement-report.md)。未接入真实 M1 数据或 PDF/AI。
 - 当前视觉方向：用户否定蓝灰版后，两轮问答确定 QAClipbook 品牌、白/近黑/亮黄、首页小幅简笔画，见 [新 brief](design/QAClipbook-brief.md)。UI agent 已加载 frontend-design + swiftui-pro，第二版五屏及原创标识/插画已落地；静态编译与 macOS 离屏预览 PASS，见 [v2 验证](qa/QAClipbook-v2-report.md)。iOS 运行时、辅助功能、中文与真机仍 NOT RUN。
-- UX0：团队已完成 P0 流程/状态、12项 AC、可点击原型、72条待执行用例及真人脚本；模型26项与浏览器8组限定路径 PASS，独立审查已修复6项。正式 UX 仍待用户本人走 U2/U3/U4/U6 并明确批准；真机与72条完整实现案例仍 NOT RUN。见 [审批入口](ux/approval.md)、[本轮执行](qa/UX0-execution.md)。
+- UX1 当前：用户实测反馈旧方案会话结构过重、首页无法直接结束、文字按钮不明显，旧版未获 UX 批准。两轮已确认单一当前测试＋历史、首页直接结束、结束存历史不删除、导出失败／取消不结束。新版 UI v3 / UX1 已完成：模型39项PASS、独立8项边界PASS、可见浏览器核心/故障/窄屏检查、generic静态编译和19张macOS离屏图PASS；40条正式实现用例与4个本人任务均NOT RUN。见 [本轮反馈](ux/revision-02.md)、[执行记录](qa/UX1-execution.md)、[v3验证](qa/QAClipbook-v3-report.md)。新版待用户复测批准。
+- UX0 历史：团队曾完成 P0 流程/状态、12项 AC、可点击原型、72条待执行用例及真人脚本；模型26项与浏览器8组限定路径 PASS，独立审查已修复6项。该旧方案后被用户退回，不再按旧任务审批；真机与72条完整实现案例仍 NOT RUN。见 [审批入口](ux/approval.md)、[本轮执行](qa/UX0-execution.md)。
 - 下一步：完成 UX 审批与真人任务验证；同时真实配置签名及 App Group，执行一次 + 10 次真机 gate，二者均不能被 UI 认可替代。
 
 ## 运行环境与验证

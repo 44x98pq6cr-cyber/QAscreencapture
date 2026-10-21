@@ -1,0 +1,1 @@
+PASS: 7 roles, 6 skills, scope integrity and team wiring (not iOS validation)

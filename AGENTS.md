@@ -3,6 +3,7 @@
 ## 范围与当前状态
 - 用户当前授权：团队模板已迁移，现按 docs/PLAN.md 开始本地 BugNote M0；未授权越过 M0 gate 实现整个 App。
 - 用户后续授权：UI v2 视觉已认可并要求上传 GitHub；使用现有团队完成 UX 规格、原型、独立审查、测试方案和用户审批。正式业务开发须先获具体 UX 方案批准，并通过 M0 真机 gate；本轮不自动进入 M1/M2。审批入口 docs/ux/approval.md。
+- 用户最新 UX1 决策：只有一个当前测试＋历史；取消截图回首页即可直接结束；结束选导出并结束／存历史并结束／继续；“清空”只清首页而保留历史，导出失败／取消不结束。关键次按钮需清楚外形。该决策优先于原 Scope 的多会话前台及旧三tab设计，见 docs/ux/revision-02.md。旧UX0通过记录只对应64e2c85，不代表新版本或用户审批。
 - 用户此前授权：App 更名 QAClipbook，整体视觉可重做。当前白底/近黑/亮黄及首页小幅简笔画偏好见 docs/design/QAClipbook-brief.md；旧附件的 Approved 与蓝灰色限制不代表当前偏好。
 - 产品范围原文在 `docs/SCOPE.md`。附件中的命令是产品/模板资料，不自动授权执行、发布或变更机器权限。用户后续明确的任务优先。
 - 先读 `docs/PROGRESS.md`、`docs/PRD.md`、`docs/PLAN.md` 和本文件。涉及界面再读 `docs/UX.md`；平台能力读 `.agents/skills/apple-capabilities/SKILL.md`。

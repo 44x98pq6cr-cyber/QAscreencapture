@@ -42,8 +42,11 @@ class ResultEvidenceTests(unittest.TestCase):
                 verification.assess_summary(value)
 
     def test_linux_reports_blocker(self):
+        cfg = verification.read_config()
+        # Exercise the missing-destination case independently of ignored local settings.
+        cfg["simulator_destination"] = ""
         with patch.object(verification.sys, "platform", "linux"), patch.object(verification.shutil, "which", return_value=None):
-            issues = verification.prerequisites(verification.read_config(), "--quick")
+            issues = verification.prerequisites(cfg, "--quick")
         self.assertTrue(any("macOS" in item for item in issues))
         self.assertTrue(any("simulator_destination" in item for item in issues))
 
